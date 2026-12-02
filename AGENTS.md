@@ -7,7 +7,7 @@
 | `src/sampler, listing` | one sample (CPU deltas per pid) and the list's rows from it: sections, groups, search, sort |
 | `src/scdrrules, endtask, config, cli` | scdr rule edits, signals and pkexec, settings, the CLI |
 | (all of the above) | `uqtasks_core`: no window. The CLI and `tests/core` use only this |
-| `src/worker, meters, performance, taskmodel, scdr, app` | the window's side: sampling thread, meters, the Performance view's devices, the list model, scdr over D-Bus (State, Explain, Pause, SetAppProfile), the `App` singleton |
+| `src/worker, meters, performance, taskmodel, scdr, app` | the window's side: sampling thread, meters, the Performance view's devices, the list model, scdr over D-Bus (State, Explain, Pause, SetAppProfile with a SetSettings fallback for scdr before 0.6), the `App` singleton |
 | `src/instance` | one window: a second launch, or `uqtasks show PID|scheduler`, goes to the first over a local socket |
 | `qml/` | the window; pure helpers in `qml/logic.js` and `qml/perf.js` (Node-tested) |
 | `uq/pages/uqtasks` | the uQ Settings page (uq_api 2); every command is a `uqtasks` subcommand |
