@@ -5,6 +5,7 @@
 
 #include "apps.h"
 #include "gpuuse.h"
+#include "perf.h"
 #include "procfs.h"
 #include "system.h"
 
@@ -31,6 +32,7 @@ struct Snapshot {
     std::optional<Gpu> gpu;
     QList<Row> rows;       // by pid
     QList<Group> groups;
+    Machine machine;       // disks, network, clock, pressure
     qint64 me = -1;
     bool first = true;     // no earlier look: every rate is 0
 };
@@ -54,6 +56,7 @@ public:
 private:
     QString m_proc;
     System m_system;
+    PerfReader m_perf;
     DesktopIndex m_index;
     bool m_appsLoaded = false;
     QStringList m_appDirs;

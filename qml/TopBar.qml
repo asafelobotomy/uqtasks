@@ -4,11 +4,14 @@ import QtQuick.Controls.impl as Impl
 import QtQuick.Layouts
 import Uqtasks
 
-// The top of the window: Apps or Processes, the search field, and the settings.
+// The top of the window: Apps, Processes or Performance, the search field (not in
+// Performance), and the settings.
 Rectangle {
     id: bar
     property alias searchField: search
+    property string page: "apps"
     signal settingsClicked()
+    signal pageChosen(string page)
 
     implicitHeight: 52
     color: Theme.surface
@@ -26,7 +29,7 @@ Rectangle {
         anchors.rightMargin: 8
         spacing: 10
 
-        // Apps | Processes: one control with two halves, the chosen one filled.
+        // Apps | Processes | Performance: one control in three parts, the chosen one filled.
         Rectangle {
             id: seg
             implicitWidth: segRow.implicitWidth + 6
@@ -39,11 +42,12 @@ Rectangle {
                 anchors.centerIn: parent
                 spacing: 2
                 Repeater {
-                    model: [{ apps: true, text: qsTr("Apps"), icon: "apps" }, { apps: false, text: qsTr("Processes"), icon: "list" }]
+                    model: [{ page: "apps", text: qsTr("Apps"), icon: "apps" }, { page: "processes", text: qsTr("Processes"), icon: "list" },
+                            { page: "performance", text: qsTr("Performance"), icon: "performance" }]
                     delegate: AbstractButton {
                         id: segBtn
                         required property var modelData
-                        readonly property bool on: App.tasks.appsView === modelData.apps
+                        readonly property bool on: bar.page === modelData.page
                         height: 28
                         width: segLabel.implicitWidth + 44
                         hoverEnabled: true
@@ -51,7 +55,7 @@ Rectangle {
                         Accessible.role: Accessible.RadioButton
                         Accessible.name: modelData.text
                         Accessible.checked: on
-                        onClicked: App.tasks.appsView = modelData.apps
+                        onClicked: bar.pageChosen(modelData.page)
                         background: Rectangle {
                             radius: height / 2
                             color: segBtn.on ? Theme.accent : (segBtn.hovered ? Theme.hover : "transparent")
@@ -84,6 +88,7 @@ Rectangle {
 
         TextField {
             id: search
+            visible: bar.page !== "performance"
             Layout.preferredWidth: Math.min(320, bar.width * 0.4)
             Layout.preferredHeight: 34
             placeholderText: qsTr("Search apps and processes")

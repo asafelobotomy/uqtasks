@@ -40,7 +40,7 @@ Dialog {
             width: parent.width
             spacing: 4
             Heading { text: qsTr("List") }
-            Choice { label: qsTr("Open on"); key: "view"; values: ["apps", "processes"]; names: [qsTr("Apps"), qsTr("Processes")] }
+            Choice { label: qsTr("Open on"); key: "view"; values: ["apps", "processes", "performance"]; names: [qsTr("Apps"), qsTr("Processes"), qsTr("Performance")] }
             Switch2 { label: qsTr("Show other users' and the system's processes"); key: "show_system" }
             Switch2 { label: qsTr("Ask before ending a task"); key: "confirm_end" }
             Heading { text: qsTr("Readings") }

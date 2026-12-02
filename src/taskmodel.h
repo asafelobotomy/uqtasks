@@ -48,6 +48,9 @@ public:
     Q_INVOKABLE void toggle(const QString &key);
     /// The row with this key, or -1.
     Q_INVOKABLE int rowOf(const QString &key) const;
+    /// Makes process `pid` a row (Apps view, no search, its app opened, the system shown when it
+    /// is another user's) and returns its key; "" when it isn't running.
+    Q_INVOKABLE QString reveal(int pid);
     /// Everything the window needs to act on a row: {key, type, name, pid, pids, mine, program,
     /// user, detail, count, profile, why}; empty when the row is gone.
     Q_INVOKABLE QVariantMap info(const QString &key) const;

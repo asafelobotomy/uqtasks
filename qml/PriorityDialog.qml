@@ -11,11 +11,23 @@ Dialog {
     id: dlg
     property var info: ({})
     property string choice: ""
+    property string explanation: ""
 
     function ask(i) {
         info = i;
         choice = i.rule || "";
+        explanation = "";
+        App.scdr.explain(i.pid);
         open();
+    }
+
+    // scdr's own account of this process, under the header.
+    Connections {
+        target: App.scdr
+        function onExplained(pid, report) {
+            if (pid === dlg.info.pid)
+                dlg.explanation = Logic.explainText(report);
+        }
     }
 
     anchors.centerIn: Overlay.overlay
@@ -48,6 +60,17 @@ Dialog {
                                     : qsTr("Now: normal, scdr changes nothing.")) + " "
                   + qsTr("A profile applies to every process called %1, from now on.").arg(dlg.info.program || "")
             color: Theme.textMuted
+            wrapMode: Text.Wrap
+        }
+        Label {
+            Layout.fillWidth: true
+            Layout.leftMargin: 20
+            Layout.rightMargin: 20
+            visible: dlg.explanation !== ""
+            text: dlg.explanation
+            color: Theme.textMuted
+            font.pointSize: Theme.smallSize
+            font.family: Theme.fontMono
             wrapMode: Text.Wrap
         }
     }

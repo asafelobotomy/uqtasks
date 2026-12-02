@@ -139,6 +139,33 @@ void TaskModel::toggle(const QString &key)
     rebuild();
 }
 
+QString TaskModel::reveal(int pid)
+{
+    const Row *row = nullptr;
+    for (const Row &r : m_snap.rows)
+        if (r.proc.pid == pid)
+            row = &r;
+    if (!row)
+        return {};
+    const QString procKey = QStringLiteral("pid:%1:%2").arg(pid).arg(row->proc.start);
+    QString key = procKey;
+    for (const Group &g : m_snap.groups) {
+        if (!g.pids.contains(pid))
+            continue;
+        if (g.pids.size() > 1)
+            m_opt.expanded.insert(g.key);
+        else
+            key = g.key;
+    }
+    m_opt.apps = true;
+    m_opt.search.clear();
+    if (row->proc.uid != m_snap.me)
+        m_opt.showSystem = true;
+    emit optionsChanged();
+    rebuild();
+    return rowOf(key) >= 0 ? key : QString();
+}
+
 int TaskModel::rowOf(const QString &key) const
 {
     for (qsizetype i = 0; i < m_items.size(); ++i)

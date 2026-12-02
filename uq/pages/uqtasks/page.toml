@@ -16,8 +16,8 @@ keywords = ["open", "running", "apps", "busy"]
 
 [[setting]]
 id = "view"
-label = "Open on apps or processes"
-keywords = ["view", "apps", "processes", "grouped", "list"]
+label = "Open on apps, processes or performance"
+keywords = ["view", "apps", "processes", "grouped", "list", "performance", "graphs", "disk", "network"]
 
 [[setting]]
 id = "show_system"
@@ -71,4 +71,4 @@ id = "config-set"
 argv = ["/usr/bin/uqtasks", "config", "set"]
 output = "text"
 timeout_ms = 8000
-args = [{ name = "key", pattern = "^(view|show_system|confirm_end|interval|cpu_scale|gpu_per_process)$" }, { name = "value", pattern = "^(true|false|apps|processes|1|2|5|machine|core)$" }]
+args = [{ name = "key", pattern = "^(view|show_system|confirm_end|interval|cpu_scale|gpu_per_process)$" }, { name = "value", pattern = "^(true|false|apps|processes|performance|1|2|5|machine|core)$" }]

@@ -12,6 +12,8 @@
     <p>End a frozen app politely or by force, and see and set its priority through scdr, uQ's
     priority daemon. Other users' and the system's processes ask for an administrator's
     password before they are ended.</p>
+    <p>The Performance view graphs the processor (and each core), memory, every disk and network
+    adapter, the graphics card, and pressure with scdr's scheduler state.</p>
   </description>
   <launchable type="desktop-id">io.github.asafelobotomy.uqtasks.desktop</launchable>
   <url type="homepage">https://github.com/asafelobotomy/uqtasks</url>
@@ -20,6 +22,9 @@
   </developer>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.0" date="2026-12-02">
+      <description><p>Performance view with graphs for each device, scdr's state with Pause and what it boosts, scdr's explanation in the Priority dialog, and `uqtasks show` for scdr's page and widget. First published release.</p></description>
+    </release>
     <release version="0.1.0" date="2026-12-02">
       <description><p>First release: apps and processes, CPU, memory and GPU per app, end and force end, scdr priorities.</p></description>
     </release>
