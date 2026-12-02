@@ -31,8 +31,9 @@ Plasma System Monitor and btop on uQ, and opens from the system monitor island i
   details (speed, capacity, read and write, download and upload, totals since start).
 - **scdr together**: the Scheduler entry shows the pressure scdr reacts to, the scheduler it
   runs, the power profile, what it is boosting now (click one to find it), and Pause or Resume.
-  The Priority dialog shows scdr's own reason for a process's priority. scdr's Settings page and
-  bar widget open uQ Tasks at a process with `uqtasks show`.
+  The Priority dialog shows scdr's own reason for a process's priority, and saves through scdr
+  0.6's `SetAppProfile` (older scdr gets a whole settings layer). scdr 0.6's Settings page and
+  bar widget open uQ Tasks at a process or the scheduler with `uqtasks show`.
 - **Processes view** (Ctrl+2): every process in one sortable list. Search (Ctrl+F) looks through
   names, window titles, command lines and PIDs.
 - Keyboard: Up and Down select, Right and Left open and close an app, Delete ends, Shift+Delete
