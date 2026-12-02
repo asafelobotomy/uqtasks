@@ -15,6 +15,7 @@ static const char *kUsage =
     "\n"
     "Usage:\n"
     "  uqtasks                         open the window (or bring the open one forward)\n"
+    "  uqtasks show PID|scheduler      open the window at a process, or at scdr's scheduler\n"
     "  uqtasks list [--all] [--json]   the apps and processes running now, busiest first\n"
     "  uqtasks config show [--json]    every setting with its value and default\n"
     "  uqtasks config set KEY VALUE    change one setting\n"

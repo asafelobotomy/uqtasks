@@ -131,3 +131,24 @@ function orderProfiles(names) {
         return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
     });
 }
+
+// scdr's Explain report for a process, in a few lines: why, the profile chain, what it set
+// (and what it would set, when that differs), and any problems. "" without a report.
+function explainText(r) {
+    if (!r || typeof r !== "object" || r.error)
+        return "";
+    var lines = [];
+    if (typeof r.reason === "string" && r.reason !== "")
+        lines.push("Why: " + r.reason);
+    var chain = Array.isArray(r.profile_chain) ? r.profile_chain : [];
+    if (chain.length > 1)
+        lines.push("Profiles: " + chain.map(profileLabel).join(" → "));
+    if (typeof r.current === "string" && r.current !== "")
+        lines.push("Now: " + r.current);
+    if (typeof r.target === "string" && r.target !== "" && r.target !== r.current)
+        lines.push("Wanted: " + r.target);
+    if (typeof r.unit === "string" && r.unit !== "")
+        lines.push("Unit: " + r.unit);
+    (Array.isArray(r.errors) ? r.errors : []).forEach(function (e) { lines.push("Problem: " + e); });
+    return lines.join("\n");
+}

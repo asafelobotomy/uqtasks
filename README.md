@@ -25,17 +25,28 @@ Plasma System Monitor and btop on uQ, and opens from the system monitor island i
 - **End task** asks the app to close (SIGTERM), Force end stops it at once (SIGKILL). It asks
   first, and warns before ending a part of the session, the sound server or the network. Other
   users' processes are ended through polkit (`pkexec kill`).
+- **Performance view** (Ctrl+3): every device down the side with a small graph (processor,
+  memory, each disk and network adapter, the graphics card, and pressure), and the one you pick
+  in full: a large graph of the last minute or two, each core on its own if you like, and its
+  details (speed, capacity, read and write, download and upload, totals since start).
+- **scdr together**: the Scheduler entry shows the pressure scdr reacts to, the scheduler it
+  runs, the power profile, what it is boosting now (click one to find it), and Pause or Resume.
+  The Priority dialog shows scdr's own reason for a process's priority. scdr's Settings page and
+  bar widget open uQ Tasks at a process with `uqtasks show`.
 - **Processes view** (Ctrl+2): every process in one sortable list. Search (Ctrl+F) looks through
   names, window titles, command lines and PIDs.
 - Keyboard: Up and Down select, Right and Left open and close an app, Delete ends, Shift+Delete
   force-ends, Menu opens the row's menu. Starting uQ Tasks again brings up the open window.
 
-![The Processes view in the light theme](docs/screenshots/processes-light.png)
+![The Performance view, the processor's cores](docs/screenshots/performance.png)
+
+![scdr in the Performance view](docs/screenshots/scheduler-light.png)
 
 ## Command line
 
 ```
 uqtasks                        the window (an open one is brought up)
+uqtasks show PID|scheduler     open the window at a process, or at scdr's scheduler
 uqtasks list [--all] [--json]  apps and their use, busiest first (--all adds the system)
 uqtasks config show [--json]   every setting with its value and default
 uqtasks config set KEY VALUE   change one setting

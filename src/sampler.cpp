@@ -6,7 +6,7 @@
 namespace uqtasks {
 
 Sampler::Sampler(QString procRoot, QString sysRoot)
-    : me(qint64(getuid())), m_proc(procRoot), m_system(procRoot, std::move(sysRoot))
+    : me(qint64(getuid())), m_proc(procRoot), m_system(procRoot, sysRoot), m_perf(procRoot, sysRoot)
 {
 }
 
@@ -54,6 +54,7 @@ Snapshot Sampler::sample(const QList<Window> &windows)
     snap.memory = m_system.memory();
     snap.tempC = m_system.temperature();
     snap.gpu = m_system.gpu();
+    snap.machine = m_perf.read(seconds);
 
     QHash<int, quint64> ticks, starts;
     QHash<int, GpuUse> gpus;

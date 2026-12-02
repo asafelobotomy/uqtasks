@@ -29,6 +29,7 @@ App::App(QObject *parent) : QObject(parent), m_scdr(this), m_tasks(&m_scdr, this
     });
     connect(&m_worker, &Worker::sampled, this, [this](const Snapshot &snap) {
         m_meters.update(snap);
+        m_performance.update(snap);
         m_tasks.setSnapshot(snap);
     });
 }

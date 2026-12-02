@@ -21,6 +21,7 @@ add_library(uqtasks_core STATIC
     src/procfs.cpp src/procfs.h
     src/system.cpp src/system.h
     src/gpuuse.cpp src/gpuuse.h
+    src/perf.cpp src/perf.h
     src/apps.cpp src/apps.h
     src/windows.cpp src/windows.h
     src/sampler.cpp src/sampler.h
@@ -41,6 +42,7 @@ qt_add_executable(uqtasks
     src/app.cpp src/app.h
     src/worker.cpp src/worker.h
     src/meters.cpp src/meters.h
+    src/performance.cpp src/performance.h
     src/taskmodel.cpp src/taskmodel.h
     src/scdr.cpp src/scdr.h
     src/instance.cpp src/instance.h
@@ -60,6 +62,10 @@ qt_add_qml_module(uqtasks
         qml/Main.qml
         qml/MeterCard.qml
         qml/MeterRow.qml
+        qml/PerfDetail.qml
+        qml/PerfGraph.qml
+        qml/PerfTile.qml
+        qml/PerfView.qml
         qml/PillButton.qml
         qml/PriorityDialog.qml
         qml/SettingsDialog.qml
@@ -71,11 +77,13 @@ qt_add_qml_module(uqtasks
         qml/TopBar.qml
         qml/UqThemeBase.qml
         qml/logic.js
+        qml/perf.js
     RESOURCES
         icons/app.svg icons/apps.svg icons/chevron-down.svg icons/chevron-up.svg icons/close.svg
-        icons/copy.svg icons/cpu.svg icons/end.svg icons/force.svg icons/gpu.svg icons/list.svg
-        icons/memory.svg icons/menu.svg icons/priority.svg icons/refresh.svg icons/search.svg
-        icons/settings.svg icons/uqtasks.svg
+        icons/copy.svg icons/cpu.svg icons/disk.svg icons/end.svg icons/force.svg icons/gpu.svg icons/list.svg
+        icons/memory.svg icons/menu.svg icons/network.svg icons/pause.svg icons/performance.svg icons/play.svg
+        icons/priority.svg icons/refresh.svg icons/search.svg
+        icons/settings.svg icons/uqtasks.svg icons/wifi.svg
 )
 
 target_link_libraries(uqtasks PRIVATE uqtasks_core Qt6::Gui Qt6::Quick Qt6::QuickControls2
@@ -97,7 +105,7 @@ install(FILES uq/diag/uqtasks.toml DESTINATION ${CMAKE_INSTALL_DATADIR}/uq/diag)
 if(UQTASKS_TESTS)
     enable_testing()
     find_package(Qt6 REQUIRED COMPONENTS Test)
-    foreach(t procfs system apps listing scdrrules config)
+    foreach(t procfs system perf apps listing scdrrules config)
         add_executable(tst_${t} tests/core/tst_${t}.cpp)
         target_link_libraries(tst_${t} PRIVATE uqtasks_core Qt6::Test)
         add_test(NAME ${t} COMMAND tst_${t})

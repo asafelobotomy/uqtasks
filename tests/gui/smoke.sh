@@ -1,8 +1,9 @@
 #!/bin/sh
 # Starts uQ Tasks under Xvfb with a stand-in app (a copy of `sleep` with a window on a fake
-# Hyprland socket and a desktop entry), checks it is listed as an app, that a second launch hands
-# over to the running window, then searches for it, selects it and ends it with Delete and the
-# confirm dialog. Exits non-zero on any QML warning or failed check.
+# Hyprland socket and a desktop entry), checks it is listed as an app, that a second launch and
+# `uqtasks show` hand over to the running window (one App, not two), opens the Performance view,
+# then searches for the app, selects it and ends it with Delete and the confirm dialog. Exits
+# non-zero on any QML warning or failed check.
 # Needs: xorg-server-xvfb, xdotool, imagemagick, python.
 #
 #   sh tests/gui/smoke.sh BUILD_DIR [SHOTS_DIR]
@@ -67,9 +68,9 @@ shot apps
 "$build/uqtasks" >"$work/log2" 2>&1 || fail "second launch failed"
 kill -0 $pid || fail "the first window went away"
 
-# 4. Search for the app, select it, end it with Delete and confirm with Return. Xvfb has no window
-# manager, so give the window keyboard focus by hand.
-xdotool search --name "uQ Tasks" windowfocus --sync
+# 4. Search for the app and select it. Xvfb has no window manager, so give the window keyboard
+# focus by hand.
+xdotool search --onlyvisible --name "uQ Tasks" windowfocus --sync
 sleep 0.3
 xdotool key ctrl+f
 sleep 0.3
@@ -78,6 +79,19 @@ sleep 1.5
 xdotool key Down
 sleep 0.5
 shot search
+
+# 5. `uqtasks show` hands over to the open window and returns at once: "scheduler" opens the
+# Performance view at scdr, a PID the Apps view at that process (search cleared). Still one
+# window, so one App (a second one would sample twice and miss these).
+"$build/uqtasks" show nonsense >/dev/null 2>&1 && fail "uqtasks show took nonsense"
+"$build/uqtasks" show scheduler >"$work/log3" 2>&1 || fail "uqtasks show scheduler failed"
+sleep 1.5
+shot performance
+"$build/uqtasks" show $app >>"$work/log3" 2>&1 || fail "uqtasks show failed"
+[ "$(pgrep -cxu "$(id -u)" uqtasks)" = 1 ] || fail "more than one uqtasks is running"
+sleep 1
+
+# 6. End the app it selected with Delete and confirm with Return.
 xdotool key Delete
 sleep 1
 shot confirm

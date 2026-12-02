@@ -14,6 +14,37 @@ ApplicationWindow {
     title: qsTr("uQ Tasks")
     color: Theme.bg
 
+    // apps, processes or performance; Apps and Processes are the list's two views.
+    property string page: App.settings.view === "performance" ? "performance" : (App.tasks.appsView ? "apps" : "processes")
+    readonly property bool perf: page === "performance"
+    function choose(p) {
+        if (p !== "performance")
+            App.tasks.appsView = p === "apps";
+        page = p;
+        if (p === "performance")
+            perfView.forceActiveFocus();
+        else
+            list.view.forceActiveFocus();
+    }
+    // `uqtasks show`: a process to select in the list, or scdr's scheduler.
+    function showWhat(what) {
+        if (what === "scheduler") {
+            choose("performance");
+            perfView.select("pressure");
+            return;
+        }
+        const pid = parseInt(what);
+        if (!(pid > 0))
+            return;
+        top.searchField.text = "";
+        choose("apps");
+        const key = App.tasks.reveal(pid);
+        if (key !== "")
+            list.select(key);
+        else
+            toast.show(qsTr("Process %1 isn't running").arg(pid));
+    }
+
     readonly property var selected: list.selectedKey !== "" && App.tasks.shown >= 0 ? App.tasks.info(list.selectedKey) : ({})
     readonly property bool hasSelection: selected.pid !== undefined
 
@@ -48,9 +79,14 @@ ApplicationWindow {
             win.requestActivate();
         }
         function onEnded(ok, message) { toast.show(message); }
+        function onShowRequested(what) { win.showWhat(what); }
     }
     Connections {
         target: App.scdr
+        function onPauseFailed(error) {
+            if (error !== "cancelled")
+                toast.show(qsTr("scdr didn't change: %1").arg(error));
+        }
         function onPriorityDone(program, error) {
             if (error === "")
                 toast.show(qsTr("Priority for %1 saved").arg(program));
@@ -75,14 +111,29 @@ ApplicationWindow {
             priority.ask(info);
     }
 
-    Shortcut { sequences: [StandardKey.Find]; onActivated: { top.searchField.forceActiveFocus(); top.searchField.selectAll(); } }
+    Shortcut {
+        sequences: [StandardKey.Find]
+        onActivated: {
+            if (win.perf)
+                win.choose("apps");
+            top.searchField.forceActiveFocus();
+            top.searchField.selectAll();
+        }
+    }
     Shortcut { sequences: ["Ctrl+,"]; onActivated: settings.open() }
     Shortcut { sequences: [StandardKey.Refresh]; onActivated: App.refresh() }
     Shortcut { sequences: [StandardKey.Quit]; onActivated: Qt.quit() }
-    Shortcut { sequences: ["Ctrl+1"]; onActivated: App.tasks.appsView = true }
-    Shortcut { sequences: ["Ctrl+2"]; onActivated: App.tasks.appsView = false }
+    Shortcut { sequences: ["Ctrl+1"]; onActivated: win.choose("apps") }
+    Shortcut { sequences: ["Ctrl+2"]; onActivated: win.choose("processes") }
+    Shortcut { sequences: ["Ctrl+3"]; onActivated: win.choose("performance") }
     // The list takes the keys from the start, so Up, Down and Delete work without a click.
-    Component.onCompleted: list.view.forceActiveFocus()
+    Component.onCompleted: {
+        const what = App.takeStartShow();
+        if (what !== "")
+            showWhat(what);
+        else
+            choose(page);
+    }
 
     ColumnLayout {
         anchors.fill: parent
@@ -91,18 +142,30 @@ ApplicationWindow {
         TopBar {
             id: top
             Layout.fillWidth: true
+            page: win.page
             onSettingsClicked: settings.open()
+            onPageChosen: p => win.choose(p)
             searchField.Keys.onDownPressed: { list.view.forceActiveFocus(); list.move(1); }
         }
 
         MeterRow {
+            visible: !win.perf
             Layout.fillWidth: true
             Layout.margins: 12
             Layout.bottomMargin: 4
         }
 
+        PerfView {
+            id: perfView
+            visible: win.perf
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            onRevealRequested: pid => win.showWhat(String(pid))
+        }
+
         TaskList {
             id: list
+            visible: !win.perf
             Layout.fillWidth: true
             Layout.fillHeight: true
             onMenuRequested: (key, x, y) => rowMenu.popup()
@@ -110,6 +173,7 @@ ApplicationWindow {
         }
 
         ActionBar {
+            visible: !win.perf
             Layout.fillWidth: true
             info: win.selected
             onEnd: force => win.endSelected(force)

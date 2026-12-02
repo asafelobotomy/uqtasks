@@ -1,8 +1,28 @@
 # Changelog
 
-## 0.1.0 — 2026-12-02
+## 0.2.0 — 2026-12-02
 
-First release: uQ's task manager, replacing GNOME System Monitor, Plasma System Monitor and btop.
+The first published release (0.1.0 was tagged but never released).
+
+- **Performance view** (Ctrl+3): the processor, memory, each disk and network adapter, the
+  graphics card, and pressure down the side, each with a small graph; the one picked in full
+  with a large graph, a legend and its details. The processor can show each core in its own
+  graph. Disks and adapters come from /proc/diskstats and /proc/net/dev, the clock from cpufreq.
+- **scdr in the window**: the Scheduler entry shows the pressure scdr reacts to, its scheduler,
+  power profile and busy-processor mode, what it boosts now (click one to find it in the list),
+  and Pause or Resume. It follows scdr's State as it changes rather than asking again.
+- The Priority dialog shows scdr's own explanation for the process (why, the profile chain, what
+  it set). Saving uses scdr's SetAppProfile (scdr 0.6), and falls back to SetSettings on older scdr.
+- `uqtasks show PID|scheduler` opens the window at a process or at the scheduler, handing over
+  to an open window; scdr's Settings page and bar widget use it.
+- The Processes view shows each process with its app's icon.
+- The list has the keyboard from the start.
+- Fixed: QML made a second, hidden App, so the machine was sampled twice and a second launch
+  didn't bring the window forward.
+
+## 0.1.0 — 2026-12-02 (not released)
+
+First version: uQ's task manager, replacing GNOME System Monitor, Plasma System Monitor and btop.
 
 - Processes grouped by app (uQ's app scopes, Hyprland windows, services), with names and icons
   from desktop entries and window titles; background processes and the system after them.

@@ -5,8 +5,8 @@
 
 /// The choices the page offers, in the order it lists them: what `uqtasks config set` takes and
 /// what the person reads.
-var VIEW = ["apps", "processes"];
-var VIEW_LABELS = ["Apps, with their processes under them", "Every process in one list"];
+var VIEW = ["apps", "processes", "performance"];
+var VIEW_LABELS = ["Apps, with their processes under them", "Every process in one list", "Performance: graphs of each device"];
 var INTERVAL = ["1", "2", "5"];
 var INTERVAL_LABELS = ["1 second", "2 seconds", "5 seconds"];
 var CPU_SCALE = ["machine", "core"];

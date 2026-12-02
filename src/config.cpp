@@ -15,8 +15,8 @@ const QList<Key> &keys()
     static const QList<Key> all = {
         {"interval", "choice", QStringLiteral("2"), {"1", "2", "5"}, {},
          "Seconds between updates."},
-        {"view", "choice", QStringLiteral("apps"), {"apps", "processes"}, {},
-         "Open on Apps (processes grouped by app) or on every process in one list."},
+        {"view", "choice", QStringLiteral("apps"), {"apps", "processes", "performance"}, {},
+         "Open on Apps (processes grouped by app), every process in one list, or Performance."},
         {"show_system", "bool", false, {}, {},
          "List other users' and the system's processes too, not only yours."},
         {"cpu_scale", "choice", QStringLiteral("machine"), {"machine", "core"}, {},
