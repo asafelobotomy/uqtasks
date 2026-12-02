@@ -1,0 +1,66 @@
+# uQ Tasks
+
+uQ's task manager: what is running, grouped by app, with how much processor, memory and graphics
+each app uses, its scdr priority, and End task. It takes the place of GNOME System Monitor,
+Plasma System Monitor and btop on uQ, and opens from the system monitor island in uQ's bar.
+
+![Apps in uQ Tasks](docs/screenshots/apps.png)
+
+## What it does
+
+- **Apps, not process lists.** Every process is grouped under the app it belongs to: the app uQ
+  started it as (its systemd scope), the app whose window it or a parent owns (Hyprland's
+  clients), or its service. Names and icons come from the apps' desktop entries, and the line
+  under each app shows its window titles.
+- **Background processes and the system** are listed after your apps. The system (other users'
+  processes) is hidden until you ask for it.
+- **Processor, memory and graphics** use per app and per process, refreshed every 1, 2 or 5
+  seconds, tinted where they are high. Graphics use per process comes from the kernel's DRM
+  statistics (AMD and Intel; NVIDIA's own driver doesn't report it).
+- **Meters** for the whole machine: processor with its temperature, memory and swap, and graphics
+  with video memory, each with a minute of history. They read the same sources as the island.
+- **Priorities from scdr**: what scdr has given each app (Foreground, Game, Audio, Build...) and
+  why. Priority... sets an app's profile, written as the same rule uQ Settings' Scheduling
+  page writes.
+- **End task** asks the app to close (SIGTERM), Force end stops it at once (SIGKILL). It asks
+  first, and warns before ending a part of the session, the sound server or the network. Other
+  users' processes are ended through polkit (`pkexec kill`).
+- **Processes view** (Ctrl+2): every process in one sortable list. Search (Ctrl+F) looks through
+  names, window titles, command lines and PIDs.
+- Keyboard: Up and Down select, Right and Left open and close an app, Delete ends, Shift+Delete
+  force-ends, Menu opens the row's menu. Starting uQ Tasks again brings up the open window.
+
+![The Processes view in the light theme](docs/screenshots/processes-light.png)
+
+## Command line
+
+```
+uqtasks                        the window (an open one is brought up)
+uqtasks list [--all] [--json]  apps and their use, busiest first (--all adds the system)
+uqtasks config show [--json]   every setting with its value and default
+uqtasks config set KEY VALUE   change one setting
+uqtasks config reset KEY       back to the default
+```
+
+Settings live in `~/.config/uqtasks/config.json`. On uQ, Settings › Apps › Task manager changes
+them too.
+
+## Build
+
+Needs Qt 6.7+ (base, declarative, svg). scdr is optional: without it the Priority column is empty.
+
+```
+cmake -B build -G Ninja
+cmake --build build
+ctest --test-dir build
+node --test 'tests/**/*.test.mjs'
+sh tests/gui/smoke.sh build      # needs Xvfb, xdotool, imagemagick and python
+```
+
+## Install
+
+From the AUR: `uqtasks`. Bindle installs it as part of uQ's apps.
+
+## Licence
+
+GPL-3.0-or-later.

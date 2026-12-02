@@ -1,0 +1,74 @@
+# uQ Tasks' page in uQ Settings (Apps > Task manager). Installed to
+# /usr/share/uq/settings/pages/uqtasks/ by the uqtasks package; inert without uQ.
+# Reference: docs/settings-pages.md in the uQ repository. Every read and change is a `uqtasks`
+# command (see `uqtasks --help`); nothing here runs as root.
+uq_api = 2
+id = "uqtasks"
+name = "Task manager"
+icon = "io.github.asafelobotomy.uqtasks"
+qml = "Page.qml"
+keywords = ["uqtasks", "tasks", "task manager", "system monitor", "processes", "end task", "kill", "cpu", "memory", "gpu", "top", "btop"]
+
+[[setting]]
+id = "open"
+label = "Open uQ Tasks"
+keywords = ["open", "running", "apps", "busy"]
+
+[[setting]]
+id = "view"
+label = "Open on apps or processes"
+keywords = ["view", "apps", "processes", "grouped", "list"]
+
+[[setting]]
+id = "show_system"
+label = "Show other users' and the system's processes"
+keywords = ["system", "root", "all users", "services", "daemons"]
+
+[[setting]]
+id = "confirm_end"
+label = "Ask before ending a task"
+keywords = ["confirm", "end task", "kill", "ask"]
+
+[[setting]]
+id = "interval"
+label = "Update every"
+keywords = ["refresh", "interval", "update", "seconds"]
+
+[[setting]]
+id = "cpu_scale"
+label = "Processor use"
+keywords = ["cpu", "per core", "irix", "solaris", "percent"]
+
+[[setting]]
+id = "gpu_per_process"
+label = "Graphics card use per app"
+keywords = ["gpu", "graphics", "video", "vram"]
+
+[requires]
+bins = ["uqtasks"]
+
+# ---- reads
+
+# Every setting with its value and default, from ~/.config/uqtasks/config.json.
+[[command]]
+id = "config"
+argv = ["/usr/bin/uqtasks", "config", "show", "--json"]
+output = "json"
+timeout_ms = 8000
+watch = { files = ["~/.config/uqtasks/config.json"] }
+
+# What runs now, busiest first (two looks half a second apart).
+[[command]]
+id = "list"
+argv = ["/usr/bin/uqtasks", "list", "--json"]
+output = "json"
+timeout_ms = 15000
+
+# ---- writes
+
+[[command]]
+id = "config-set"
+argv = ["/usr/bin/uqtasks", "config", "set"]
+output = "text"
+timeout_ms = 8000
+args = [{ name = "key", pattern = "^(view|show_system|confirm_end|interval|cpu_scale|gpu_per_process)$" }, { name = "value", pattern = "^(true|false|apps|processes|1|2|5|machine|core)$" }]

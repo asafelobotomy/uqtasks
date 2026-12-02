@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=uQ Tasks
+GenericName=Task Manager
+Comment=See what's running, end frozen apps and set their priority
+Icon=io.github.asafelobotomy.uqtasks
+Exec=uqtasks
+TryExec=uqtasks
+Terminal=false
+Categories=System;Monitor;Qt;
+Keywords=task manager;system monitor;processes;kill;end task;cpu;memory;gpu;priority;top;htop;btop;
+StartupNotify=true
+StartupWMClass=io.github.asafelobotomy.uqtasks
+SingleMainWindow=true

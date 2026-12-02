@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.asafelobotomy.uqtasks</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>uQ Tasks</name>
+  <summary>Task manager that follows the uQ theme</summary>
+  <description>
+    <p>uQ Tasks shows what is running, grouped by app the way uQ's window list sees apps, with
+    each app's processor, memory and graphics card use and the machine's totals over the last
+    two minutes.</p>
+    <p>End a frozen app politely or by force, and see and set its priority through scdr, uQ's
+    priority daemon. Other users' and the system's processes ask for an administrator's
+    password before they are ended.</p>
+  </description>
+  <launchable type="desktop-id">io.github.asafelobotomy.uqtasks.desktop</launchable>
+  <url type="homepage">https://github.com/asafelobotomy/uqtasks</url>
+  <developer id="io.github.asafelobotomy">
+    <name>asafelobotomy</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-02">
+      <description><p>First release: apps and processes, CPU, memory and GPU per app, end and force end, scdr priorities.</p></description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,46 @@
+import QtQuick
+import QtQuick.Layouts
+import Uqtasks
+import "logic.js" as Logic
+
+// The machine at a glance: processor, memory and graphics card (when there is a reading for
+// one), each with the last two minutes as a graph.
+RowLayout {
+    id: meters
+    spacing: 10
+    readonly property var m: App.meters
+    readonly property bool hasGpu: m.gpu.busy !== undefined
+
+    MeterCard {
+        Layout.fillWidth: true
+        iconName: "cpu"
+        label: qsTr("Processor")
+        value: meters.m.ready ? Logic.percent(meters.m.cpu) : "–"
+        detail: [meters.m.cores.length > 0 ? qsTr("%1 cores").arg(meters.m.cores.length) : "",
+                 Logic.temp(meters.m.tempC), qsTr("%1 processes").arg(meters.m.processes)].filter(s => s !== "").join("  ·  ")
+        level: meters.m.cpu
+        history: meters.m.cpuHistory
+    }
+    MeterCard {
+        Layout.fillWidth: true
+        iconName: "memory"
+        label: qsTr("Memory")
+        readonly property real pct: Logic.share(meters.m.memUsed, meters.m.memTotal)
+        value: meters.m.memTotal > 0 ? Logic.percent(pct) : "–"
+        detail: meters.m.memTotal > 0 ? qsTr("%1 of %2").arg(Logic.bytes(meters.m.memUsed)).arg(Logic.bytes(meters.m.memTotal))
+                    + (meters.m.swapUsed > 0 ? "  ·  " + qsTr("swap %1").arg(Logic.bytes(meters.m.swapUsed)) : "") : ""
+        level: pct
+        history: meters.m.memHistory
+    }
+    MeterCard {
+        visible: meters.hasGpu
+        Layout.fillWidth: true
+        iconName: "gpu"
+        label: meters.hasGpu && meters.m.gpu.name ? meters.m.gpu.name : qsTr("Graphics card")
+        value: meters.hasGpu ? Logic.percent(meters.m.gpu.busy) : "–"
+        detail: meters.hasGpu ? [meters.m.gpu.vramTotal > 0 ? qsTr("video memory %1 of %2").arg(Logic.bytes(meters.m.gpu.vramUsed)).arg(Logic.bytes(meters.m.gpu.vramTotal)) : "",
+                                 Logic.temp(meters.m.gpu.tempC)].filter(s => s !== "").join("  ·  ") : ""
+        level: meters.hasGpu ? meters.m.gpu.busy : 0
+        history: meters.m.gpuHistory
+    }
+}

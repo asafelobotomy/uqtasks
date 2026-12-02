@@ -1,0 +1,18 @@
+# uQ Tasks' problem codes for uQ (`uqctl log`, `uqctl explain`, Settings › Problems). Installed
+# as /usr/share/uq/diag/uqtasks.toml. A code never changes meaning: set `retired = true` on one
+# nothing logs any more, and give a new problem the next number.
+app = "uqtasks"
+
+[[code]]
+id = "UQTASKS-001"
+severity = "warn"
+title = "uQ Tasks couldn't end a process"
+means = "Ending another user's or the system's process goes through polkit's pkexec, and it failed or isn't installed. The process is still running."
+fix = "The logged line names the process and why. Install polkit (it provides pkexec), or end it from a terminal: sudo kill PID."
+
+[[code]]
+id = "UQTASKS-002"
+severity = "warn"
+title = "scdr refused a priority"
+means = "uQ Tasks asked scdr to give a program a profile, and scdr refused the change. Nothing was changed."
+fix = "The logged line has scdr's reason. Check scdr's files with scdrctl check, and see the rule in Settings › Scheduling › Rules."
