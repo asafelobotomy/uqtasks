@@ -205,9 +205,10 @@ Rectangle {
                         onClicked: detail.revealRequested(modelData.pid)
                         ToolTip.visible: hovered
                         ToolTip.text: qsTr("Show PID %1 in the list").arg(modelData.pid)
-                        background: Rectangle {
+                        background: UqPick {
                             radius: Theme.radiusInner
-                            color: parent.hovered ? Theme.hover : "transparent"
+                            hovered: parent.hovered
+                            focused: parent.visualFocus
                         }
                     }
                 }

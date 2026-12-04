@@ -183,22 +183,22 @@ ApplicationWindow {
 
     Menu {
         id: rowMenu
-        MenuItem { text: qsTr("End task"); enabled: win.hasSelection; onTriggered: win.endSelected(false) }
-        MenuItem { text: qsTr("Force end"); enabled: win.hasSelection; onTriggered: win.endSelected(true) }
+        UqMenuItem { text: qsTr("End task"); enabled: win.hasSelection; onTriggered: win.endSelected(false) }
+        UqMenuItem { text: qsTr("Force end"); enabled: win.hasSelection; onTriggered: win.endSelected(true) }
         MenuSeparator {}
-        MenuItem {
+        UqMenuItem {
             text: qsTr("Priority…")
             enabled: win.hasSelection && App.scdr.available
             onTriggered: win.priorityFor(list.selectedKey)
         }
-        MenuItem {
+        UqMenuItem {
             text: qsTr("Show or hide its processes")
             enabled: win.selected.type === "group" && win.selected.count > 1
             onTriggered: App.tasks.toggle(list.selectedKey)
         }
         MenuSeparator {}
-        MenuItem { text: qsTr("Copy process ID"); enabled: win.hasSelection; onTriggered: App.copyText(String(win.selected.pid)) }
-        MenuItem { text: qsTr("Copy command line"); enabled: !!win.selected.detail; onTriggered: App.copyText(win.selected.detail) }
+        UqMenuItem { text: qsTr("Copy process ID"); enabled: win.hasSelection; onTriggered: App.copyText(String(win.selected.pid)) }
+        UqMenuItem { text: qsTr("Copy command line"); enabled: !!win.selected.detail; onTriggered: App.copyText(win.selected.detail) }
     }
 
     ConfirmEnd { id: confirmEnd }

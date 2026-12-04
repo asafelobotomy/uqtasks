@@ -95,13 +95,14 @@ Dialog {
             Accessible.checked: on
             Accessible.name: col.title
             onClicked: dlg.choice = modelData
-            background: Rectangle {
+            background: UqPick {
+                id: pick
                 anchors.fill: parent
                 anchors.leftMargin: 10
                 anchors.rightMargin: 10
-                radius: Theme.radiusControl
-                color: opt.on ? Theme.selected : (opt.hovered ? Theme.hover : "transparent")
-                border.color: opt.visualFocus ? Theme.accent : (opt.on ? Qt.alpha(Theme.accent, 0.5) : "transparent")
+                selected: opt.on
+                hovered: opt.hovered
+                focused: opt.visualFocus
             }
             contentItem: RowLayout {
                 spacing: 12
@@ -111,9 +112,9 @@ Dialog {
                     implicitHeight: 18
                     radius: 9
                     color: "transparent"
-                    border.color: opt.on ? Theme.accent : Theme.border
+                    border.color: opt.on ? pick.ink : Theme.border
                     border.width: 2
-                    Rectangle { anchors.centerIn: parent; width: 8; height: 8; radius: 4; color: Theme.accent; visible: opt.on }
+                    Rectangle { anchors.centerIn: parent; width: 8; height: 8; radius: 4; color: pick.ink; visible: opt.on }
                 }
                 ColumnLayout {
                     id: col
@@ -121,13 +122,13 @@ Dialog {
                     Layout.fillWidth: true
                     Layout.rightMargin: 20
                     spacing: 0
-                    Label { text: col.title; color: Theme.text; font.weight: opt.on ? Font.DemiBold : Font.Normal }
+                    Label { text: col.title; color: pick.ink; font.weight: opt.on ? Font.DemiBold : Font.Normal }
                     Label {
                         Layout.fillWidth: true
                         visible: text !== ""
                         text: opt.modelData === "" ? qsTr("No rule of yours: scdr's own rules and the app you're using decide.")
                                                    : Logic.profileHelp(opt.modelData)
-                        color: Theme.textMuted
+                        color: pick.inkMuted
                         font.pointSize: Theme.smallSize
                         wrapMode: Text.Wrap
                     }

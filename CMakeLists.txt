@@ -76,6 +76,8 @@ qt_add_qml_module(uqtasks
         qml/ThemedSwitch.qml
         qml/Toast.qml
         qml/TopBar.qml
+        qml/UqMenuItem.qml
+        qml/UqPick.qml
         qml/UqThemeBase.qml
         qml/logic.js
         qml/perf.js

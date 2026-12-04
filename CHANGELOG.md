@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 — 2026-12-04
+
+- **A choice looks the same as everywhere in uQ.** The selected task, the Performance entry shown, the page in the top bar and the chosen priority are a solid fill in the accent colour with a frame. The row under the pointer is the same fill and frame seen through, and so is the one the keyboard is on. The right-click menu and the drop-down lists in Settings follow it too (uQ's `UqPick`, from `uq-consts` 1.1.0).
+
 ## 0.2.1 — 2026-12-04
 
 - **The mouse wheel only scrolls.** In Settings, turning the wheel with the pointer over a drop-down box or number box changed it. The wheel now scrolls the view and never changes a control (uQ's `uq-wheel` kit, pinned in `uq/native.toml`). An open drop-down list still scrolls. The page in uQ Settings gets the same fix with uQ 0.3.65.

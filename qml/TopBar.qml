@@ -56,11 +56,11 @@ Rectangle {
                         Accessible.name: modelData.text
                         Accessible.checked: on
                         onClicked: bar.pageChosen(modelData.page)
-                        background: Rectangle {
+                        background: UqPick {
                             radius: height / 2
-                            color: segBtn.on ? Theme.accent : (segBtn.hovered ? Theme.hover : "transparent")
-                            border.color: segBtn.visualFocus ? Theme.text : "transparent"
-                            Behavior on color { ColorAnimation { duration: Theme.motionFast } }
+                            selected: segBtn.on
+                            hovered: segBtn.hovered
+                            focused: segBtn.visualFocus
                         }
                         contentItem: Row {
                             spacing: 6

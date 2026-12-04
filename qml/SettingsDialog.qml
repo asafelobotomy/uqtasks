@@ -98,7 +98,16 @@ Dialog {
         property var names: []
         ComboBox {
             Layout.preferredWidth: 190
+            id: combo
             model: ch.names
+            delegate: UqMenuItem {
+                required property var modelData
+                required property int index
+                width: ListView.view ? ListView.view.width : implicitWidth
+                text: modelData
+                current: combo.currentIndex === index
+                highlighted: combo.highlightedIndex === index
+            }
             currentIndex: Math.max(0, ch.values.indexOf(String(App.settings[ch.key])))
             onActivated: i => dlg.set(ch.key, ch.values[i])
             Accessible.name: ch.label
