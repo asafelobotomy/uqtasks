@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-12-04
+
+- **The mouse wheel only scrolls.** In Settings, turning the wheel with the pointer over a drop-down box or number box changed it. The wheel now scrolls the view and never changes a control (uQ's `uq-wheel` kit, pinned in `uq/native.toml`). An open drop-down list still scrolls. The page in uQ Settings gets the same fix with uQ 0.3.65.
+
 ## 0.2.0 — 2026-12-02
 
 The first published release (0.1.0 was tagged but never released).

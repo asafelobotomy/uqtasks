@@ -39,6 +39,7 @@ target_link_libraries(uqtasks_core PUBLIC Qt6::Core Qt6::Network)
 
 qt_add_executable(uqtasks
     src/main.cpp
+    src/uqwheel_quick.cpp src/uqwheel.h
     src/app.cpp src/app.h
     src/worker.cpp src/worker.h
     src/meters.cpp src/meters.h
