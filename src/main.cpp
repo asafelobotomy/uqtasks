@@ -1,3 +1,4 @@
+#include "uqwheel.h"
 #include "app.h"
 #include "cli.h"
 #include "iconprovider.h"
@@ -51,6 +52,9 @@ int main(int argc, char **argv)
         ? args.value(args.indexOf(QStringLiteral("--show")) + 1) : QString();
 
     QGuiApplication gui(argc, argv);
+    // The mouse wheel only scrolls: it never changes a drop-down box, slider or number box the
+    // pointer is over (uQ's uq-wheel kit).
+    uqwheel::guardQuick();
     QGuiApplication::setApplicationName(QStringLiteral("uqtasks"));
     QGuiApplication::setApplicationDisplayName(QStringLiteral("uQ Tasks"));
     QGuiApplication::setApplicationVersion(QStringLiteral(UQTASKS_VERSION));
