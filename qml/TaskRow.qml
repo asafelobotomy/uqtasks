@@ -52,14 +52,14 @@ Item {
         font.pointSize: Theme.smallSize
     }
 
-    Rectangle {
+    UqPick {
+        id: pick
         visible: !row.isSection
         anchors.fill: parent
         anchors.leftMargin: 6
         anchors.rightMargin: 6
-        radius: Theme.radiusControl
-        color: row.selected ? Theme.selected : (mouse.containsMouse ? Theme.hover : "transparent")
-        border.color: row.selected ? Qt.alpha(Theme.accent, 0.5) : "transparent"
+        selected: row.selected
+        hovered: mouse.containsMouse
     }
 
     MouseArea {
@@ -106,7 +106,7 @@ Item {
             Label {
                 Layout.fillWidth: true
                 text: row.name + (row.type === "group" && row.count > 1 && !row.expanded ? "  (" + row.count + ")" : "")
-                color: Theme.text
+                color: pick.ink
                 elide: Text.ElideRight
                 font.weight: row.type === "group" ? Font.Medium : Font.Normal
             }
@@ -126,7 +126,7 @@ Item {
                         bits.push(row.detail);
                     return bits.join("  ·  ");
                 }
-                color: Theme.textMuted
+                color: pick.inkMuted
                 font.pointSize: Theme.smallSize
                 elide: Text.ElideRight
             }
@@ -138,7 +138,7 @@ Item {
             Layout.preferredWidth: row.columns.priority
             leftPadding: 14
             text: row.profile ? Logic.profileLabel(row.profile) : "–"
-            color: row.profile ? Theme.text : Theme.textMuted
+            color: row.profile ? pick.ink : pick.inkMuted
             elide: Text.ElideRight
             ToolTip.visible: pmouse.containsMouse && row.profile !== ""
             ToolTip.delay: 500
@@ -163,7 +163,7 @@ Item {
             anchors.rightMargin: 10
             horizontalAlignment: Text.AlignRight
             verticalAlignment: Text.AlignVCenter
-            color: Theme.text
+            color: pick.ink
             font.features: { "tnum": 1 }
         }
     }

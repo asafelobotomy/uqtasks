@@ -17,10 +17,12 @@ ItemDelegate {
     hoverEnabled: true
     Accessible.role: Accessible.ListItem
     Accessible.name: Perf.title(d, scheduler) + ", " + Perf.line(d)
-    background: Rectangle {
+    background: UqPick {
+        id: pick
         radius: Theme.radius
-        color: tile.current ? Theme.selected : (tile.hovered ? Theme.hover : "transparent")
-        border.color: tile.current ? Qt.alpha(Theme.accent, 0.5) : (tile.visualFocus ? Theme.text : "transparent")
+        selected: tile.current
+        hovered: tile.hovered
+        focused: tile.visualFocus
     }
     contentItem: RowLayout {
         spacing: 10
@@ -47,12 +49,12 @@ ItemDelegate {
                 Impl.IconImage {
                     source: "qrc:/qt/qml/Uqtasks/icons/" + Perf.icon(tile.d) + ".svg"
                     sourceSize: Qt.size(14, 14)
-                    color: Theme.textMuted
+                    color: pick.inkMuted
                 }
                 Label {
                     Layout.fillWidth: true
                     text: Perf.title(tile.d, tile.scheduler)
-                    color: Theme.text
+                    color: pick.ink
                     font.weight: Font.DemiBold
                     elide: Text.ElideRight
                 }
@@ -60,7 +62,7 @@ ItemDelegate {
             Label {
                 Layout.fillWidth: true
                 text: Perf.line(tile.d)
-                color: Theme.textMuted
+                color: pick.inkMuted
                 font.pointSize: Theme.smallSize
                 font.features: { "tnum": 1 }
                 elide: Text.ElideRight
