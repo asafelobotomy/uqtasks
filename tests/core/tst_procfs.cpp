@@ -61,6 +61,8 @@ private slots:
         QTest::newRow("service") << "app-firefox@1a2b.service" << "firefox";
         QTest::newRow("launcher service") << "app-flatpak-com.spotify.Client@99.service" << "com_spotify_client";
         QTest::newRow("escaped dash") << "app-org.kde.foo\\x2dbar@1.service" << "org_kde_foo-bar";
+        QTest::newRow("uQ telegram") << "app-uq-org_telegram_desktop-00000001.scope" << "org_telegram_desktop";
+        QTest::newRow("telegram service") << "app-org.telegram.desktop@1.service" << "org_telegram_desktop";
         QTest::newRow("not an app") << "pipewire.service" << "";
         QTest::newRow("session") << "session-2.scope" << "";
     }
@@ -74,6 +76,7 @@ private slots:
     {
         QCOMPARE(appKey("org.mozilla.firefox.desktop"), QStringLiteral("org_mozilla_firefox"));
         QCOMPARE(appKey("Code"), QStringLiteral("code"));
+        QCOMPARE(stemKey("org.telegram.desktop"), QStringLiteral("org_telegram_desktop"));
         QCOMPARE(programName("/usr/lib/firefox/firefox (deleted)", {}, "x"), QStringLiteral("firefox"));
         QCOMPARE(programName("", {"/opt/app/run --x"}, "x"), QStringLiteral("run"));
         QCOMPARE(programName("", {}, "kworker"), QStringLiteral("kworker"));

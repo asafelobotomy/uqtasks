@@ -38,6 +38,9 @@ QString appFromUnit(const QString &unit);
 /// A desktop id made comparable however it was escaped: `\x2d` back to "-", ".desktop" dropped,
 /// every character but letters, digits, "-" and "_" made "_", lower case.
 QString appKey(const QString &id);
+/// The same for an id known to be without its ".desktop" (a unit's, or a desktop file's name with
+/// it cut off once): nothing is dropped, so Telegram's `org.telegram.desktop` stays itself.
+QString stemKey(const QString &stem);
 
 struct Process {
     int pid = 0;

@@ -26,7 +26,7 @@ static QString execProgram(const QString &exec)
 
 void DesktopIndex::add(const QString &id, const QByteArray &text)
 {
-    if (m_byId.contains(appKey(id)))
+    if (m_byId.contains(stemKey(id)))
         return;
     bool inEntry = false;
     QString name, icon, wmClass, exec, type;
@@ -56,7 +56,7 @@ void DesktopIndex::add(const QString &id, const QByteArray &text)
         return;
     const int at = int(m_apps.size());
     m_apps.append({id, name.left(80), icon});
-    m_byId.insert(appKey(id), at);
+    m_byId.insert(stemKey(id), at);
     if (!wmClass.isEmpty() && !m_byClass.contains(appKey(wmClass)))
         m_byClass.insert(appKey(wmClass), at);
     const QString prog = execProgram(exec);
@@ -82,13 +82,16 @@ void DesktopIndex::load(const QStringList &dataDirs)
 
 const DesktopApp *DesktopIndex::find(const QString &key) const
 {
-    const QString k = appKey(key);
-    if (k.isEmpty())
-        return nullptr;
-    for (const auto *map : {&m_byId, &m_byClass, &m_byExec, &m_byTail}) {
-        const auto it = map->constFind(k);
-        if (it != map->constEnd())
-            return &m_apps.at(*it);
+    // The key as written first (Telegram's org.telegram.desktop is an id, not a file name),
+    // then without a ".desktop".
+    for (const QString &k : {stemKey(key), appKey(key)}) {
+        if (k.isEmpty())
+            return nullptr;
+        for (const auto *map : {&m_byId, &m_byClass, &m_byExec, &m_byTail}) {
+            const auto it = map->constFind(k);
+            if (it != map->constEnd())
+                return &m_apps.at(*it);
+        }
     }
     return nullptr;
 }
@@ -152,7 +155,7 @@ struct Builder {
         if (!p.app.isEmpty())
             return p.app;
         const DesktopApp *d = index.find(window.value(pid)->cls);
-        return d ? appKey(d->id) : appKey(window.value(pid)->cls);
+        return d ? stemKey(d->id) : stemKey(window.value(pid)->cls);
     }
 };
 

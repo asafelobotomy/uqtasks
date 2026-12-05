@@ -107,7 +107,8 @@ QString appFromUnit(const QString &unit)
     const int dash = body.indexOf(u'-');
     if (dash > 0 && !body.left(dash).contains(u'.'))
         body = body.mid(dash + 1);
-    return body.isEmpty() ? QString() : appKey(unescapeUnit(body));
+    // A unit names the desktop id without ".desktop" (Telegram's is org.telegram.desktop).
+    return body.isEmpty() ? QString() : stemKey(unescapeUnit(body));
 }
 
 QString appKey(const QString &id)
@@ -115,6 +116,12 @@ QString appKey(const QString &id)
     QString s = unescapeUnit(id);
     if (s.endsWith(QLatin1String(".desktop")))
         s.chop(8);
+    return stemKey(s);
+}
+
+QString stemKey(const QString &stem)
+{
+    QString s = unescapeUnit(stem);
     for (QChar &c : s)
         if (!(c.isLetterOrNumber() && c.unicode() < 128) && c != u'-' && c != u'_')
             c = u'_';

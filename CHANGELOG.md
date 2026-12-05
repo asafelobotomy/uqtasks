@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4 — 2026-12-05
+
+- **Telegram is grouped as one app again.** Its desktop id is `org.telegram.desktop`, which ends in `.desktop`, so uQ Tasks cut that off and filed its processes and its window under different apps. Ids are now kept as written when they already lack the file's `.desktop` (units, desktop file names), and a lookup tries the name as written before cutting `.desktop` off.
+
 ## 0.2.3 — 2026-12-05
 
 - Errors, codes and ids have a Copy to clipboard icon beside them that copies exactly what they say (uQ's uq-copy kit).
