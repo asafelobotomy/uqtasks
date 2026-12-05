@@ -47,12 +47,11 @@ Dialog {
             Choice { label: qsTr("Update every"); key: "interval"; values: ["1", "2", "5"]; names: [qsTr("1 second"), qsTr("2 seconds"), qsTr("5 seconds")] }
             Choice { label: qsTr("Processor use"); key: "cpu_scale"; values: ["machine", "core"]; names: [qsTr("Of the whole machine"), qsTr("Of one core")] }
             Switch2 { label: qsTr("Graphics card use per app"); key: "gpu_per_process" }
-            Label {
+            UqErrorLine {
                 id: note
                 Layout.fillWidth: true
                 Layout.margins: 18
                 visible: text !== ""
-                color: Theme.error
                 wrapMode: Text.Wrap
             }
             Label {
