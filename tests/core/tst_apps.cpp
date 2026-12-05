@@ -36,6 +36,11 @@ private slots:
         QCOMPARE(idx.find("firefox")->icon, QStringLiteral("firefox"));
         QCOMPARE(idx.find("Code")->name, QStringLiteral("Visual Studio Code"));
         QVERIFY(!idx.find("nothing"));
+        // Telegram's id ends in .desktop: its unit, its id and its file name all find it.
+        idx.add("org.telegram.desktop", "[Desktop Entry]\nName=Telegram\nExec=Telegram -- %u\n");
+        QCOMPARE(idx.find("org_telegram_desktop")->name, QStringLiteral("Telegram"));
+        QCOMPARE(idx.find("org.telegram.desktop")->name, QStringLiteral("Telegram"));
+        QCOMPARE(idx.find("org.telegram.desktop.desktop")->name, QStringLiteral("Telegram"));
         QVERIFY(!idx.find(""));
 
         QTemporaryDir dir;
