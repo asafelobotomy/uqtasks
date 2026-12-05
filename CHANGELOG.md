@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3 — 2026-12-05
+
+- Errors, codes and ids have a Copy to clipboard icon beside them that copies exactly what they say (uQ's uq-copy kit).
+
 ## 0.2.2 — 2026-12-04
 
 - **A choice looks the same as everywhere in uQ.** The selected task, the Performance entry shown, the page in the top bar and the chosen priority are a solid fill in the accent colour with a frame. The row under the pointer is the same fill and frame seen through, and so is the one the keyboard is on. The right-click menu and the drop-down lists in Settings follow it too (uQ's `UqPick`, from `uq-consts` 1.1.0).

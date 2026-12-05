@@ -78,6 +78,8 @@ qt_add_qml_module(uqtasks
         qml/TopBar.qml
         qml/UqMenuItem.qml
         qml/UqPick.qml
+        qml/UqCopy.qml
+        qml/UqErrorLine.qml
         qml/UqThemeBase.qml
         qml/logic.js
         qml/perf.js
