@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.5 — 2026-12-07
+
+- uQ's shared kits at 1.2.0. uq-theme 1.2.0 reads uQ's theme from the host's `~/.local/state/uq` when an app runs inside a Flatpak; uQ Tasks has no Flatpak build, so its colours follow uQ's theme exactly as before. uq-consts 1.2.0 only changes the version line of its QML files here. CI's shared uQ workflows are pinned at uQ 0.3.85.
+- The AUR recipe kept in the repo names the current version again (it had been left at 0.1.0; the published package was always right).
+
 ## 0.2.4 — 2026-12-05
 
 - **Telegram is grouped as one app again.** Its desktop id is `org.telegram.desktop`, which ends in `.desktop`, so uQ Tasks cut that off and filed its processes and its window under different apps. Ids are now kept as written when they already lack the file's `.desktop` (units, desktop file names), and a lookup tries the name as written before cutting `.desktop` off.
