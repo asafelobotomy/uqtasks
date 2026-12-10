@@ -1,12 +1,15 @@
+// uq-qml 1.0.0
+// A menu or drop-down entry that marks a choice as uQ does (UqPick): the entry under the pointer
+// or the keyboard is seen through; the one in effect (`current`, or a checked entry) is solid.
+// `keys` shows a shortcut on the right ("Ctrl+S"); a submenu gets "›". Vendor it unchanged next
+// to your Theme.qml (a UqThemeBase) and UqPick.qml, in the same QML module.
 import QtQuick
 import QtQuick.Controls
-import Uqtasks
 
-// A menu or drop-down entry that marks a choice as uQ does (UqPick): the row under the pointer
-// or the keyboard is seen through, the one in effect (`current`) is solid.
 MenuItem {
     id: item
-    property bool current: false
+    property bool current: checkable && checked
+    property string keys: ""
 
     implicitHeight: 30
     leftPadding: 12
@@ -18,11 +21,25 @@ MenuItem {
         hovered: item.highlighted
         usable: item.enabled
     }
-    contentItem: Label {
-        text: item.text
-        color: item.current ? Theme.selectText : Theme.text
+    contentItem: Row {
+        spacing: 8
         opacity: item.enabled ? 1 : 0.45
-        verticalAlignment: Text.AlignVCenter
-        elide: Text.ElideRight
+        Label {
+            width: parent.width - (more.visible ? more.width + parent.spacing : 0)
+            height: parent.height
+            text: item.text
+            color: item.current ? Theme.selectText : Theme.text
+            verticalAlignment: Text.AlignVCenter
+            elide: Text.ElideRight
+        }
+        Label {
+            id: more
+            visible: !!item.subMenu || item.keys !== ""
+            height: parent.height
+            text: item.subMenu ? "›" : item.keys
+            color: item.current ? Theme.selectText : Theme.textMuted
+            font.pointSize: item.subMenu ? Theme.bodySize : Theme.smallSize
+            verticalAlignment: Text.AlignVCenter
+        }
     }
 }

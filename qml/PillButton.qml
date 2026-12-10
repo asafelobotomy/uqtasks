@@ -1,15 +1,16 @@
+// uq-qml 1.0.0
+// A text button in the theme: filled with the accent when `primary` (the error colour when
+// `danger` too), else a quiet surface. An optional icon is `<iconDir><iconName>.svg`.
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Controls.impl as Impl
-import Uqtasks
 
-// A text button in the theme: filled with the accent when `primary` (the error colour when
-// `danger` too), else a quiet surface.
 AbstractButton {
     id: btn
     property bool primary: false
     property bool danger: false
     property string iconName
+    property string iconDir: Qt.resolvedUrl("../icons/")
 
     implicitHeight: 36
     implicitWidth: row.implicitWidth + 28
@@ -18,12 +19,14 @@ AbstractButton {
     opacity: enabled ? 1 : 0.45
     Accessible.name: text
 
+    readonly property color fill: danger ? Theme.error : Theme.accent
     readonly property color fg: primary ? Theme.accentText : Theme.text
 
     background: Rectangle {
         radius: Theme.radius
-        color: btn.primary ? (btn.danger ? Theme.error : Theme.accent) : Theme.surfaceAlt
-        border.color: btn.visualFocus ? Theme.text : (btn.primary ? "transparent" : Qt.alpha(Theme.border, 0.7))
+        color: btn.primary ? btn.fill : Theme.surfaceAlt
+        border.color: btn.visualFocus ? (btn.primary ? Theme.text : btn.fill)
+                                      : (btn.primary ? "transparent" : Qt.alpha(Theme.border, 0.7))
         border.width: 1
         Rectangle {
             anchors.fill: parent
@@ -41,7 +44,7 @@ AbstractButton {
             Impl.IconImage {
                 visible: btn.iconName !== ""
                 anchors.verticalCenter: parent.verticalCenter
-                source: btn.iconName ? "qrc:/qt/qml/Uqtasks/icons/" + btn.iconName + ".svg" : ""
+                source: btn.iconName ? btn.iconDir + btn.iconName + ".svg" : ""
                 sourceSize: Qt.size(18, 18)
                 color: btn.fg
             }

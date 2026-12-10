@@ -28,7 +28,7 @@ add_library(uqtasks_core STATIC
     src/listing.cpp src/listing.h
     src/scdrrules.cpp src/scdrrules.h
     src/endtask.cpp src/endtask.h
-    src/config.cpp src/config.h
+    src/config.cpp src/uqsettings.cpp src/uqsettings.h src/config.h
     src/cli.cpp src/cli.h
     src/theme.h src/uqtheme.cpp src/uqtheme.h
     src/uqdiag.cpp src/uqdiag.h
