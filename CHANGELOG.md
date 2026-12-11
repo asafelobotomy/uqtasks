@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7 — 2026-12-11
+
+- **Settings page looks like uQ's own.** An icon on every row and Open uQ Tasks in the header.
+
 ## 0.2.6 — 2026-12-11
 
 - Menus, buttons, switches and messages come from uQ's shared controls (uq-qml 1.0.0), so they look and behave as in the other uQ apps.
