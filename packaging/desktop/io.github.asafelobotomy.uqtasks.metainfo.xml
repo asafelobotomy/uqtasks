@@ -22,6 +22,9 @@
   </developer>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.7" date="2026-12-11">
+      <description><p>An icon on every row and Open uQ Tasks in the header.</p></description>
+    </release>
     <release version="0.2.6" date="2026-12-11">
       <description><p>uQ's shared controls and uQ's shared code for settings.</p></description>
     </release>
