@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.6 — 2026-12-11
+
+- Menus, buttons, switches and messages come from uQ's shared controls (uq-qml 1.0.0), so they look and behave as in the other uQ apps.
+- Settings use uQ's shared code (uq-qtapp 1.0.0) to read and write the settings file; the keys are unchanged.
+
 ## 0.2.5 — 2026-12-07
 
 - uQ's shared kits at 1.2.0. uq-theme 1.2.0 reads uQ's theme from the host's `~/.local/state/uq` when an app runs inside a Flatpak; uQ Tasks has no Flatpak build, so its colours follow uQ's theme exactly as before. uq-consts 1.2.0 only changes the version line of its QML files here. CI's shared uQ workflows are pinned at uQ 0.3.85.
