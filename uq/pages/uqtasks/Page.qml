@@ -111,6 +111,13 @@ SettingsPage {
         Layout.fillWidth: true
     }
 
+    headerItems: [
+        QQC2.Button {
+            text: "Open uQ Tasks"
+            onClicked: page.ctx.openApp("io.github.asafelobotomy.uqtasks.desktop")
+        }
+    ]
+
     banners: [
         ErrorCard {
             visible: page.configError !== ""
@@ -131,11 +138,8 @@ SettingsPage {
             SettingRow {
                 settingId: "open"
                 label: page.running !== "" ? page.running : "Looking at what's running…"
+                iconName: "view-process-all"
                 highlight: page.highlight
-                QQC2.Button {
-                    text: "Open uQ Tasks"
-                    onClicked: page.ctx.openApp("io.github.asafelobotomy.uqtasks.desktop")
-                }
             }
         }
 
@@ -146,15 +150,17 @@ SettingsPage {
             Pick {
                 key: "view"
                 label: "Open on"
+                iconName: "view-list-details"
                 values: Logic.VIEW
                 names: Logic.VIEW_LABELS
             }
             Toggle {
                 key: "show_system"
                 label: "Show other users' and the system's processes"
+                iconName: "system-users"
                 HelpTip { tip: "Ending one of them asks for an administrator's password." }
             }
-            Toggle { key: "confirm_end"; label: "Ask before ending a task" }
+            Toggle { key: "confirm_end"; label: "Ask before ending a task"; iconName: "dialog-question" }
             Notes { keys: ["view", "show_system", "confirm_end"] }
         }
 
@@ -166,18 +172,21 @@ SettingsPage {
             Pick {
                 key: "interval"
                 label: "Update every"
+                iconName: "view-refresh"
                 values: Logic.INTERVAL
                 names: Logic.INTERVAL_LABELS
             }
             Pick {
                 key: "cpu_scale"
                 label: "Processor use"
+                iconName: "cpu"
                 values: Logic.CPU_SCALE
                 names: Logic.CPU_SCALE_LABELS
             }
             Toggle {
                 key: "gpu_per_process"
                 label: "Graphics card use per app"
+                iconName: "video-display"
                 HelpTip { tip: "AMD, Intel and the open drivers report it. NVIDIA's own driver doesn't, so its apps show none." }
             }
             Notes { keys: ["interval", "cpu_scale", "gpu_per_process"] }
