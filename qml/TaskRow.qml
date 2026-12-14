@@ -62,6 +62,7 @@ Item {
         hovered: mouse.containsMouse
     }
 
+// uq-nav: Up/Down pick a row, Left/Right fold it, Delete ends it, Menu opens its menu (TaskList.qml Keys)
     MouseArea {
         id: mouse
         anchors.fill: parent
