@@ -14,6 +14,10 @@ SettingsPage {
     property string highlight
     /// What the last reads said: null until the first answer.
     property var config: null
+    /// The same with their defaults, as `config show` lists them.
+    property var settings: []
+    /// The rows that aren't at their default: Settings marks them and puts one back.
+    readonly property var changedSettings: Logic.changed(page.settings)
     property string configError: ""
     property string running: ""
     /// The key whose change is running ("" when none), and what each change said, by key.
@@ -37,10 +41,16 @@ SettingsPage {
                 return;
             const c = Logic.parseConfig(r);
             page.configError = c.ok ? "" : c.error;
-            if (c.ok)
+            if (c.ok) {
                 page.config = c.values;
+                page.settings = c.settings;
+            }
         }));
         readList();
+    }
+
+    function resetSetting(settingId) {
+        page.setKey(settingId, Logic.defaultArg(page.settings, settingId));
     }
 
     function value(key) {

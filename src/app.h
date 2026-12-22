@@ -27,6 +27,8 @@ class App : public QObject {
     QML_SINGLETON
     Q_PROPERTY(uqtheme::Watcher *theme READ theme CONSTANT)
     Q_PROPERTY(QVariantMap settings READ settings NOTIFY settingsChanged)
+    /// Each setting's default: the settings window marks the ones that differ.
+    Q_PROPERTY(QVariantMap defaults READ defaults CONSTANT)
     Q_PROPERTY(uqtasks::TaskModel *tasks READ tasks CONSTANT)
     Q_PROPERTY(uqtasks::Meters *meters READ meters CONSTANT)
     Q_PROPERTY(uqtasks::Performance *performance READ performance CONSTANT)
@@ -42,6 +44,7 @@ public:
 
     uqtheme::Watcher *theme() { return &m_theme; }
     QVariantMap settings() const { return m_settings; }
+    QVariantMap defaults() const;
     TaskModel *tasks() { return &m_tasks; }
     Meters *meters() { return &m_meters; }
     Performance *performance() { return &m_performance; }

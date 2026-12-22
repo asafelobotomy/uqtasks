@@ -22,6 +22,12 @@
   </developer>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.9" date="2026-12-22">
+      <description><p>Every problem uQ Tasks reports in uQ comes with a way to fix it.</p></description>
+    </release>
+    <release version="0.2.8" date="2026-12-22">
+      <description><p>Settings that are not at their default are highlighted, with a button that puts the default back.</p></description>
+    </release>
     <release version="0.2.7" date="2026-12-11">
       <description><p>An icon on every row and Open uQ Tasks in the header.</p></description>
     </release>
