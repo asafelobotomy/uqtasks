@@ -65,6 +65,19 @@ Item {
             loader.item.ctx = fake.ctx;
         }
 
+        function test_marks_what_was_changed_and_puts_it_back() {
+            fake.commands = Object.assign({}, root.answers, { config: { code: 0, output: { settings: [
+                            { key: "cpu_scale", value: "core", default: "machine" }] } } });
+            fake.calls = [];
+            loader.source = "";
+            loader.source = root.pageUrl;
+            loader.item.ctx = fake.ctx;
+            tryVerify(() => loader.item.changedSettings["cpu_scale"] === "Share of the whole machine");
+            loader.item.resetSetting("cpu_scale");
+            tryVerify(() => fake.calls.some(c => c[1] === "config-set"));
+            compare(fake.calls.find(c => c[1] === "config-set")[2], ["cpu_scale", "machine"]);
+        }
+
         function test_reads_and_shows() {
             compare(fake.calls[0], ["watch", "config"]);
             tryCompare(row("open"), "label", "1 app and 1 background process running. Busiest now: Firefox (12% of the processor).");

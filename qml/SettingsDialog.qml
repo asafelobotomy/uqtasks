@@ -73,17 +73,32 @@ Dialog {
         font.weight: Font.DemiBold
     }
     component Row2: RowLayout {
+        id: row
         property string label
+        /// The setting the row holds; "" for a row that isn't one.
+        property string key: ""
+        /// A default in words, as the row's control shows it.
+        function words(value) {
+            return value === true ? qsTr("On") : value === false ? qsTr("Off") : String(value ?? "");
+        }
         Layout.fillWidth: true
         Layout.leftMargin: 18
         Layout.rightMargin: 18
         Layout.minimumHeight: 38
         spacing: 12
-        Label { Layout.fillWidth: true; text: parent.label; color: Theme.text; wrapMode: Text.Wrap }
+        Label { Layout.fillWidth: true; text: row.label; color: Theme.text; wrapMode: Text.Wrap }
+        UqChangedMark {
+            on: Theme.tokens.highlightChanged !== false
+            changed: row.key !== "" && String(App.settings[row.key]) !== String(App.defaults[row.key])
+            defaultText: row.words(App.defaults[row.key])
+            settingName: row.label
+            accent: Theme.accent
+            radius: Theme.radius
+            onPutBack: dlg.set(row.key, String(App.defaults[row.key]))
+        }
     }
     component Switch2: Row2 {
         id: sw
-        property string key
         ThemedSwitch {
             checked: App.settings[sw.key] === true
             onToggled: dlg.set(sw.key, checked ? "true" : "false")
@@ -92,9 +107,11 @@ Dialog {
     }
     component Choice: Row2 {
         id: ch
-        property string key
         property var values: []
         property var names: []
+        function words(value) {
+            return ch.names[ch.values.indexOf(String(value))] ?? String(value);
+        }
         ComboBox {
             Layout.preferredWidth: 190
             id: combo

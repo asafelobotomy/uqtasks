@@ -76,3 +76,13 @@ test("choices, switches and failures", () => {
   assert.equal(L.failure({ error: "Cancelled", cancelled: true }), "");
   assert.equal(L.failure(null), "No answer from uQ Tasks");
 });
+
+test("changed names the default of each row that isn't at it", () => {
+  const settings = [
+    { key: "cpu_scale", value: "core", default: "machine" },
+    { key: "sort", value: "x", default: "y" },
+    { key: "other", value: true, default: true },
+  ];
+  assert.deepEqual({ ...L.changed(settings) }, { cpu_scale: "Share of the whole machine" });
+  assert.deepEqual({ ...L.changed([]) }, {});
+});
