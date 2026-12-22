@@ -46,6 +46,7 @@ Item {
     Label {
         visible: row.isSection
         anchors { left: parent.left; leftMargin: 16; bottom: parent.bottom; bottomMargin: 6 }
+        textFormat: Text.PlainText
         text: row.name + "  " + row.count
         color: Theme.accent
         font.weight: Font.DemiBold
@@ -106,6 +107,7 @@ Item {
             spacing: 0
             Label {
                 Layout.fillWidth: true
+                textFormat: Text.PlainText
                 text: row.name + (row.type === "group" && row.count > 1 && !row.expanded ? "  (" + row.count + ")" : "")
                 color: pick.ink
                 elide: Text.ElideRight
@@ -114,6 +116,7 @@ Item {
             Label {
                 Layout.fillWidth: true
                 visible: text !== ""
+                textFormat: Text.PlainText
                 text: {
                     const bits = [];
                     if (row.type === "process" || row.count === 1)
@@ -138,6 +141,7 @@ Item {
         Label {
             Layout.preferredWidth: row.columns.priority
             leftPadding: 14
+            textFormat: Text.PlainText
             text: row.profile ? Logic.profileLabel(row.profile) : "–"
             color: row.profile ? pick.ink : pick.inkMuted
             elide: Text.ElideRight

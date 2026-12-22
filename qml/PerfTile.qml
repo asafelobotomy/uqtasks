@@ -53,6 +53,7 @@ ItemDelegate {
                 }
                 Label {
                     Layout.fillWidth: true
+                    textFormat: Text.PlainText
                     text: Perf.title(tile.d, tile.scheduler)
                     color: pick.ink
                     font.weight: Font.DemiBold
@@ -61,6 +62,7 @@ ItemDelegate {
             }
             Label {
                 Layout.fillWidth: true
+                textFormat: Text.PlainText
                 text: Perf.line(tile.d)
                 color: pick.inkMuted
                 font.pointSize: Theme.smallSize
