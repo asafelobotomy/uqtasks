@@ -50,11 +50,11 @@ FocusScope {
             boundsBehavior: Flickable.StopAtBounds
             Accessible.role: Accessible.List
             Accessible.name: qsTr("Devices")
-            ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+            ScrollBar.vertical: UqScrollBar {}
             delegate: PerfTile {
                 required property int index
                 d: view.devices[index] || ({})
-                width: rail.width - 6
+                width: rail.width - Math.max(6, rail.ScrollBar.vertical.room)
                 current: view.current !== null && d.id === view.current.id
                 scheduler: view.scheduler
                 onClicked: view.select(d.id)

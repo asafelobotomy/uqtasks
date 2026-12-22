@@ -78,6 +78,8 @@ qt_add_qml_module(uqtasks
         qml/TopBar.qml
         qml/UqChangedMark.qml
         qml/UqMenuItem.qml
+        qml/UqScrollBar.qml
+        qml/UqScrollView.qml
         qml/UqPick.qml
         qml/UqCopy.qml
         qml/UqErrorLine.qml

@@ -30,11 +30,11 @@ Rectangle {
         contentHeight: col.implicitHeight
         clip: true
         boundsBehavior: Flickable.StopAtBounds
-        ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+        ScrollBar.vertical: UqScrollBar {}
 
         ColumnLayout {
             id: col
-            width: flick.width
+            width: flick.width - flick.ScrollBar.vertical.room
             spacing: 12
 
             RowLayout {
