@@ -71,7 +71,7 @@ Item {
         reuseItems: true
         topMargin: 2
         bottomMargin: 8
-        ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+        ScrollBar.vertical: UqScrollBar {}
         Accessible.role: Accessible.Table
         Accessible.name: App.tasks.appsView ? qsTr("Apps") : qsTr("Processes")
 

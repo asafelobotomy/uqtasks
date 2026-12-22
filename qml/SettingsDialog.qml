@@ -33,7 +33,7 @@ Dialog {
         note.text = App.setSetting(key, value);
     }
 
-    contentItem: ScrollView {
+    contentItem: UqScrollView {
         clip: true
         contentWidth: availableWidth
         ColumnLayout {

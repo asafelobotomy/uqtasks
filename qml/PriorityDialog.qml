@@ -82,12 +82,12 @@ Dialog {
         bottomMargin: 10
         boundsBehavior: Flickable.StopAtBounds
         model: [""].concat(Logic.orderProfiles(Array.from(App.scdr.profiles)))
-        ScrollBar.vertical: ScrollBar {}
+        ScrollBar.vertical: UqScrollBar {}
         delegate: AbstractButton {
             id: opt
             required property string modelData
             readonly property bool on: dlg.choice === modelData
-            width: options.width
+            width: options.width - options.ScrollBar.vertical.room
             height: col.implicitHeight + 16
             hoverEnabled: true
             focusPolicy: Qt.TabFocus
