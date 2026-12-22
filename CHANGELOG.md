@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Every problem this app can report has a way out in uQ's Settings › Problems (uQ 0.3.110): a button that fixes it, a page to open or a command to copy. A crash record can be read only by you.
+
 ## 0.2.7 — 2026-12-11
 
 - **Settings page looks like uQ's own.** An icon on every row and Open uQ Tasks in the header.
