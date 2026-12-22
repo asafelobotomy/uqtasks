@@ -80,6 +80,7 @@ Rectangle {
             }
             Label {
                 Layout.fillWidth: true
+                textFormat: Text.PlainText
                 text: card.label
                 color: Theme.textMuted
                 font.pointSize: Theme.smallSize
@@ -87,6 +88,7 @@ Rectangle {
             }
         }
         Label {
+            textFormat: Text.PlainText
             text: card.value
             color: Theme.text
             font.pointSize: Theme.headingSize
@@ -95,6 +97,7 @@ Rectangle {
         }
         Label {
             Layout.fillWidth: true
+            textFormat: Text.PlainText
             text: card.detail
             color: Theme.textMuted
             font.pointSize: Theme.smallSize

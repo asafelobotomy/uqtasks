@@ -33,6 +33,7 @@ Rectangle {
             spacing: 0
             Label {
                 Layout.fillWidth: true
+                textFormat: Text.PlainText
                 text: bar.has ? Logic.subject(bar.info) : qsTr("Select an app or process")
                 color: bar.has ? Theme.text : Theme.textMuted
                 font.weight: bar.has ? Font.Medium : Font.Normal
@@ -41,6 +42,7 @@ Rectangle {
             Label {
                 Layout.fillWidth: true
                 visible: bar.has
+                textFormat: Text.PlainText
                 text: {
                     if (!bar.has)
                         return "";

@@ -28,6 +28,7 @@ Dialog {
         border.color: Theme.border
     }
     header: Label {
+        textFormat: Text.PlainText
         text: dlg.title
         padding: 20
         bottomPadding: 0
@@ -44,6 +45,7 @@ Dialog {
             Layout.fillWidth: true
             wrapMode: Text.Wrap
             color: dlg.info.risk ? Theme.text : Theme.textMuted
+            textFormat: Text.PlainText
             text: Logic.endText(dlg.info, dlg.force)
         }
         RowLayout {

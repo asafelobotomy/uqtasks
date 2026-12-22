@@ -49,6 +49,7 @@ Rectangle {
                     Layout.fillWidth: true
                     spacing: 0
                     Label {
+                        textFormat: Text.PlainText
                         text: Perf.title(detail.d, detail.scheduler)
                         color: Theme.text
                         font.pointSize: Theme.headingSize
@@ -57,6 +58,7 @@ Rectangle {
                     Label {
                         Layout.fillWidth: true
                         visible: text !== ""
+                        textFormat: Text.PlainText
                         text: Perf.subtitle(detail.d)
                         color: Theme.textMuted
                         elide: Text.ElideRight
@@ -91,6 +93,7 @@ Rectangle {
                         }
                         Label {
                             readonly property var last: modelData.values.length ? modelData.values[modelData.values.length - 1] : undefined
+                            textFormat: Text.PlainText
                             text: modelData.name + "  " + (detail.d.unit === "rate" ? Perf.rate(last) : Logic.percent(last))
                             color: Theme.text
                             font.features: { "tnum": 1 }
@@ -99,6 +102,7 @@ Rectangle {
                 }
                 Item { Layout.fillWidth: true }
                 Label {
+                    textFormat: Text.PlainText
                     text: detail.d.unit === "rate" ? Perf.rate(Perf.graphTop(detail.d.series, "rate")) : "100%"
                     color: Theme.textMuted
                     font.pointSize: Theme.smallSize
@@ -146,6 +150,7 @@ Rectangle {
                         }
                         Label {
                             anchors { left: parent.left; top: parent.top; margins: 5 }
+                            textFormat: Text.PlainText
                             text: index + "  " + Logic.percent(modelData.length ? modelData[modelData.length - 1] : undefined)
                             color: Theme.textMuted
                             font.pointSize: Theme.smallSize
@@ -156,6 +161,7 @@ Rectangle {
             RowLayout {
                 Layout.fillWidth: true
                 Label {
+                    textFormat: Text.PlainText
                     text: qsTr("Last %1").arg(Perf.span(60, App.settings.interval))
                     color: Theme.textMuted
                     font.pointSize: Theme.smallSize
@@ -180,6 +186,7 @@ Rectangle {
                 spacing: 8
                 Label {
                     Layout.fillWidth: true
+                    textFormat: Text.PlainText
                     text: detail.scheduler ? qsTr("scdr")
                                            : qsTr("scdr isn't running. With it, apps get priorities from what you're doing, and this shows what it boosts.")
                     color: detail.scheduler ? Theme.text : Theme.textMuted
@@ -228,12 +235,14 @@ Rectangle {
                 Layout.fillWidth: true
                 spacing: 0
                 Label {
+                    textFormat: Text.PlainText
                     text: modelData.label
                     color: Theme.textMuted
                     font.pointSize: Theme.smallSize
                 }
                 Label {
                     Layout.fillWidth: true
+                    textFormat: Text.PlainText
                     text: modelData.value
                     color: Theme.text
                     font.features: { "tnum": 1 }

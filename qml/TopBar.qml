@@ -74,6 +74,7 @@ Rectangle {
                             Label {
                                 id: segLabel
                                 anchors.verticalCenter: parent.verticalCenter
+                                textFormat: Text.PlainText
                                 text: segBtn.modelData.text
                                 color: segBtn.on ? Theme.accentText : Theme.text
                                 font.weight: segBtn.on ? Font.DemiBold : Font.Normal

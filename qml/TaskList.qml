@@ -123,6 +123,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
             color: Theme.textMuted
+            textFormat: Text.PlainText
             text: App.tasks.search !== "" ? qsTr("Nothing running matches “%1”.").arg(App.tasks.search)
                                           : App.meters.ready ? qsTr("Nothing to show.") : qsTr("Looking…")
         }
@@ -143,6 +144,7 @@ Item {
             App.setSetting("sort", App.tasks.sort);
         }
         contentItem: Label {
+            textFormat: Text.PlainText
             text: h.text + (h.on && h.key !== "name" ? "  ↓" : h.on ? "  ↑" : "")
             leftPadding: h.leftPad
             rightPadding: h.align === Text.AlignRight ? 10 : 0

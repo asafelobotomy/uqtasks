@@ -46,6 +46,7 @@ Dialog {
             Layout.fillWidth: true
             Layout.margins: 20
             Layout.bottomMargin: 0
+            textFormat: Text.PlainText
             text: qsTr("Priority for %1").arg(dlg.info.program || "")
             font.pointSize: Theme.bodySize + 2
             font.weight: Font.DemiBold
@@ -56,6 +57,7 @@ Dialog {
             Layout.fillWidth: true
             Layout.leftMargin: 20
             Layout.rightMargin: 20
+            textFormat: Text.PlainText
             text: (dlg.info.profile ? qsTr("Now: %1 (%2).").arg(Logic.profileLabel(dlg.info.profile)).arg(dlg.info.why)
                                     : qsTr("Now: normal, scdr changes nothing.")) + " "
                   + qsTr("A profile applies to every process called %1, from now on.").arg(dlg.info.program || "")
@@ -67,6 +69,7 @@ Dialog {
             Layout.leftMargin: 20
             Layout.rightMargin: 20
             visible: dlg.explanation !== ""
+            textFormat: Text.PlainText
             text: dlg.explanation
             color: Theme.textMuted
             font.pointSize: Theme.smallSize
@@ -122,10 +125,11 @@ Dialog {
                     Layout.fillWidth: true
                     Layout.rightMargin: 20
                     spacing: 0
-                    Label { text: col.title; color: pick.ink; font.weight: opt.on ? Font.DemiBold : Font.Normal }
+                    Label { textFormat: Text.PlainText; text: col.title; color: pick.ink; font.weight: opt.on ? Font.DemiBold : Font.Normal }
                     Label {
                         Layout.fillWidth: true
                         visible: text !== ""
+                        textFormat: Text.PlainText
                         text: opt.modelData === "" ? qsTr("No rule of yours: scdr's own rules and the app you're using decide.")
                                                    : Logic.profileHelp(opt.modelData)
                         color: pick.inkMuted
