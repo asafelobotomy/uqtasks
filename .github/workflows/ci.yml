@@ -32,7 +32,7 @@ jobs:
       - name: Install Qt 6 and the test tools
         run: |
           pacman -Syu --noconfirm --needed base-devel git cmake ninja qt6-base qt6-declarative \
-            qt6-svg qt6-tools xorg-server-xvfb xorg-xauth xdotool \
+            qt6-svg qt6-tools xorg-server-xvfb xorg-xauth xdotool dbus \
             imagemagick python ttf-dejavu
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -50,6 +50,10 @@ jobs:
       - run: scripts/check-uq-nav.sh
       - name: The window lists apps, searches and ends one
         run: sh tests/gui/smoke.sh build shots
+      # uQ's uq-speed kit: the window opens fast, rests while idle, and quits. A task list reads every
+      # process again every couple of seconds, so it gets more room than an app that waits.
+      - name: Opens fast, rests, quits
+        run: python3 scripts/check-uq-speed.py --cpu 25 --wakeups 200 -- build/uqtasks
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
