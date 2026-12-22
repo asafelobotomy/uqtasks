@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Changed settings stand out.** In the app's settings and on its page in uQ Settings, a setting that isn't at its default is tinted, and a button beside it says what the default is and puts it back. The highlighter button in uQ Settings turns the marks off everywhere.
+
 ## 0.2.7 — 2026-12-11
 
 - **Settings page looks like uQ's own.** An icon on every row and Open uQ Tasks in the header.

@@ -76,6 +76,7 @@ qt_add_qml_module(uqtasks
         qml/ThemedSwitch.qml
         qml/Toast.qml
         qml/TopBar.qml
+        qml/UqChangedMark.qml
         qml/UqMenuItem.qml
         qml/UqPick.qml
         qml/UqCopy.qml

@@ -23,7 +23,7 @@ function parseConfig(result) {
     for (const s of out.settings)
         if (UqPage.isObject(s) && typeof s.key === "string")
             values[s.key] = s.value;
-    return { ok: true, values: values };
+    return { ok: true, values: values, settings: out.settings };
 }
 
 /// `uqtasks list --json` -> "6 apps and 24 background processes. Busiest now: Firefox (12%)."
@@ -60,4 +60,19 @@ function failure(result) {
     const e = String(result.error || "");
     const m = e.match(/uqtasks: (.*)/);
     return UqPage.clip((m ? m[1] : e).split("\n")[0]);
+}
+
+// The choices as the page names them, and the settings that have no row here.
+var WORDS = { view: [VIEW, VIEW_LABELS], interval: [INTERVAL, INTERVAL_LABELS], cpu_scale: [CPU_SCALE, CPU_SCALE_LABELS] };
+var ELSEWHERE = ["sort"];
+
+/// The rows of the page that aren't at their default, {key: the default in words}, from the
+/// settings `config show` lists: Settings marks them.
+function changed(settings) {
+    return UqPage.changedFrom((settings || []).filter(s => s && ELSEWHERE.indexOf(s.key) < 0), WORDS);
+}
+
+/// The default of `key` as `setKey` takes it.
+function defaultArg(settings, key) {
+    return UqPage.defaultArg(settings, key);
 }
