@@ -22,6 +22,9 @@
   </developer>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.13" date="2026-12-23">
+      <description><p>Every button can be reached with the keyboard.</p></description>
+    </release>
     <release version="0.2.12" date="2026-12-23">
       <description><p>A program's name can no longer make the window crash.</p></description>
     </release>

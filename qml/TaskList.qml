@@ -69,6 +69,9 @@ Item {
         model: App.tasks
         boundsBehavior: Flickable.StopAtBounds
         reuseItems: true
+        activeFocusOnTab: true
+        // Reached with Tab: something is picked, so it shows where the keyboard is.
+        onActiveFocusChanged: if (activeFocus && list.selectedKey === "") list.move(1)
         topMargin: 2
         bottomMargin: 8
         ScrollBar.vertical: UqScrollBar {}
@@ -138,7 +141,9 @@ Item {
         implicitHeight: 36
         enabled: key !== ""
         hoverEnabled: true
-        focusPolicy: Qt.NoFocus
+        focusPolicy: Qt.TabFocus
+        Keys.onReturnPressed: click()
+        Keys.onEnterPressed: click()
         onClicked: {
             App.tasks.sort = Logic.nextSort(App.tasks.sort, key);
             App.setSetting("sort", App.tasks.sort);
@@ -154,6 +159,11 @@ Item {
             font.pointSize: Theme.smallSize
             font.weight: h.on ? Font.DemiBold : Font.Normal
         }
-        background: null
+        background: Rectangle {
+            radius: Theme.radiusInner
+            color: "transparent"
+            border.color: Theme.accent
+            border.width: h.visualFocus ? 2 : 0
+        }
     }
 }

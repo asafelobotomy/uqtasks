@@ -85,6 +85,8 @@ Item {
             Layout.preferredWidth: 26
             iconName: row.expanded ? "chevron-up" : "chevron-down"
             size: 26
+            // One Tab stop for the list, not one per row: Left and Right fold the picked row.
+            focusPolicy: Qt.NoFocus
             tint: Theme.textMuted
             opacity: row.expandable ? 1 : 0
             enabled: row.expandable
