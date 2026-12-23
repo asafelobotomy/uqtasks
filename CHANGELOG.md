@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.13 — 2026-12-23
+
+- **The list, its headings and every button can be reached with the keyboard.** Tab stops at them and a ring shows where you are. Enter or Space on a heading sorts by it; in the list, Up and Down pick and Left and Right fold an app's processes.
+
 ## 0.2.12 — 2026-12-23
 
 - **A program's name can't close uQ Tasks.** In the list of boosted programs, a name written like a web page made the window crash.
