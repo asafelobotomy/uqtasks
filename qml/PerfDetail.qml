@@ -208,7 +208,8 @@ Rectangle {
                         required property var modelData
                         Layout.fillWidth: true
                         height: 34
-                        text: Perf.boostedLine(modelData)
+                        // "<" + U+2060: this control would take text that looks like HTML as HTML. (An <img> even crashes it.)
+                        text: Perf.boostedLine(modelData).replace(/</g, "<\u2060")
                         onClicked: detail.revealRequested(modelData.pid)
                         ToolTip.visible: hovered
                         ToolTip.text: qsTr("Show PID %1 in the list").arg(modelData.pid)
