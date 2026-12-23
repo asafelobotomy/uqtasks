@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.12 — 2026-12-23
+
+- **A program's name can't close uQ Tasks.** In the list of boosted programs, a name written like a web page made the window crash.
+
 ## 0.2.11 — 2026-12-22
 
 - **Text from outside, such as a program's name, is shown as plain text.** Before, text written like a web page could make the app load a picture from the internet.
