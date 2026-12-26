@@ -58,6 +58,7 @@ Snapshot Sampler::sample(const QList<Window> &windows)
 
     QHash<int, quint64> ticks, starts;
     QHash<int, GpuUse> gpus;
+    QHash<quint64, DrmClient> clients;
     QList<Process> procs;
     const quint64 page = System::pageSize();
     const double scale = 100.0 / System::hz() / (perCore ? 1 : cores);
@@ -79,6 +80,8 @@ Snapshot Sampler::sample(const QList<Window> &windows)
                 if (same)
                     row.gpu = round1(gpuPercent(m_lastGpu.value(pid), use, elapsedNs));
                 row.vram = use.vram;
+                for (auto it = use.clients.cbegin(); it != use.clients.cend(); ++it)
+                    clients.insert(it.key(), it.value());
                 gpus.insert(pid, use);
             }
         }
@@ -88,6 +91,18 @@ Snapshot Sampler::sample(const QList<Window> &windows)
     m_lastTicks = ticks;
     m_lastStart = starts;
     m_lastGpu = gpus;
+    if (snap.gpu && snap.gpu->fromClients) {
+        // No number from the card itself: add up the programs using it. Without their
+        // readings (the setting is off) there is nothing true to show.
+        const CardUse use = cardBusy(m_lastClients, clients, elapsedNs, snap.gpu->pdev);
+        if (readGpu) {
+            snap.gpu->busy = round1(use.busy);
+            snap.gpu->vramUsed = use.vram;
+        } else {
+            snap.gpu.reset();
+        }
+    }
+    m_lastClients = clients;
     snap.groups = groupProcesses(procs, windows, me, m_index);
     return snap;
 }

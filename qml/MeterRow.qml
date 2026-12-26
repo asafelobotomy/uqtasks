@@ -38,7 +38,8 @@ RowLayout {
         iconName: "gpu"
         label: meters.hasGpu && meters.m.gpu.name ? meters.m.gpu.name : qsTr("Graphics card")
         value: meters.hasGpu ? Logic.percent(meters.m.gpu.busy) : "–"
-        detail: meters.hasGpu ? [meters.m.gpu.vramTotal > 0 ? qsTr("video memory %1 of %2").arg(Logic.bytes(meters.m.gpu.vramUsed)).arg(Logic.bytes(meters.m.gpu.vramTotal)) : "",
+        detail: meters.hasGpu ? [meters.m.gpu.vramTotal > 0 ? qsTr("video memory %1 of %2").arg(Logic.bytes(meters.m.gpu.vramUsed)).arg(Logic.bytes(meters.m.gpu.vramTotal))
+                                 : meters.m.gpu.vramUsed > 0 ? qsTr("video memory %1").arg(Logic.bytes(meters.m.gpu.vramUsed)) : "",
                                  Logic.temp(meters.m.gpu.tempC)].filter(s => s !== "").join("  ·  ") : ""
         level: meters.hasGpu ? meters.m.gpu.busy : 0
         history: meters.m.gpuHistory

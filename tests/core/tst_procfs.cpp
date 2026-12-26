@@ -2,6 +2,7 @@
 #include "endtask.h"
 #include "gpuuse.h"
 #include "procfs.h"
+#include "sampler.h"
 
 #include <QDir>
 #include <QFile>
@@ -107,6 +108,100 @@ private slots:
         QVERIFY(!readProcess(dir.path(), 99, 4096));       // a kernel thread
         QVERIFY(readProcess(dir.path(), 99, 4096, true));
         QVERIFY(!readProcess(dir.path(), 7, 4096));        // gone
+    }
+    void drmCardFromClients()
+    {
+        // Intel's i915: time per engine, memory as RAM held for the card, the card's address.
+        const DrmClient a = parseFdinfo("drm-driver:\ti915\ndrm-pdev:\t0000:00:02.0\ndrm-client-id:\t7\n"
+                                        "drm-engine-render:\t1000000 ns\ndrm-engine-video:\t0 ns\n"
+                                        "drm-total-system0:\t64 MiB\ndrm-resident-system0:\t32 MiB\n");
+        QVERIFY(a.valid);
+        QCOMPARE(a.pdev, QStringLiteral("0000:00:02.0"));
+        QCOMPARE(a.vram, quint64(32) * 1024 * 1024);
+        // A separate Intel card's own memory wins over the RAM it also holds.
+        QCOMPARE(parseFdinfo("drm-driver:\txe\ndrm-client-id:\t1\ndrm-resident-system:\t9 MiB\n"
+                             "drm-resident-local0:\t2 MiB\n").vram, quint64(2) * 1024 * 1024);
+
+        DrmClient a2 = a, b = a, b2 = a, other = a;
+        a2.engineNs["render"] = 3000000;                 // +2 ms
+        b.clientId = 8;
+        b2.clientId = 8;
+        b2.engineNs["render"] = 2000000;                 // +1 ms
+        b2.engineNs["video"] = 1500000;                  // +1.5 ms on another engine
+        other.clientId = 9;
+        other.pdev = QStringLiteral("0000:03:00.0");     // another card
+        DrmClient other2 = other;
+        other2.engineNs["render"] = 9000000;
+        const QHash<quint64, DrmClient> before{{7, a}, {8, b}, {9, other}};
+        const QHash<quint64, DrmClient> now{{7, a2}, {8, b2}, {9, other2}, {10, a}};   // 10 is new: no gain yet
+        const CardUse use = cardBusy(before, now, 10000000, QStringLiteral("0000:00:02.0"));
+        QVERIFY(use.any);
+        QCOMPARE(use.busy, 30.0);                        // render: 2 + 1 of 10 ms
+        QCOMPARE(use.vram, quint64(3) * 32 * 1024 * 1024);
+        QCOMPARE(cardBusy(before, now, 10000000, QString()).busy, 100.0);   // any card: 2 + 1 + 8, capped
+        QCOMPARE(cardBusy(before, now, 0, QString()).busy, 0.0);
+        QVERIFY(!cardBusy({}, {}, 1000, QString()).any);
+
+        // xe counts cycles against the engine class's own clock.
+        const DrmClient x = parseFdinfo("drm-driver:\txe\ndrm-client-id:\t3\ndrm-cycles-rcs:\t100\n"
+                                        "drm-total-cycles-rcs:\t1000\ndrm-engine-capacity-rcs:\t1\n");
+        QCOMPARE(x.cycles.value("rcs"), quint64(100));
+        DrmClient x2 = x;
+        x2.cycles["rcs"] = 350;
+        x2.totalCycles["rcs"] = 2000;
+        QCOMPARE(cardBusy({{3, x}}, {{3, x2}}, 5, QString()).busy, 25.0);
+        GpuUse was, is;
+        was.any = is.any = true;
+        was.cycles = x.cycles;
+        was.totalCycles = x.totalCycles;
+        is.cycles = x2.cycles;
+        is.totalCycles = x2.totalCycles;
+        QCOMPARE(gpuPercent(was, is, 5), 25.0);
+    }
+    void sampledCard()
+    {
+        // The whole way: a fake machine with an Intel card and one program drawing on it.
+        QTemporaryDir dir;
+        const QString proc = dir.path() + "/proc", sys = dir.path() + "/sys";
+        put(proc + "/stat", "cpu  1 1 1 1 1 0 0 0\ncpu0 1 1 1 1 1 0 0 0\n");
+        put(proc + "/meminfo", "MemTotal: 100 kB\nMemAvailable: 40 kB\n");
+        const QString p = proc + "/4242";
+        put(p + "/stat", "4242 (game) S 1 4242 4242 0 -1 4194560 10 0 0 0 250 50 0 0 20 0 3 0 98765 1000 100 1");
+        put(p + "/statm", "5000 1200 300 1 0 900 0\n");
+        put(p + "/status", "Name:\tgame\nUid:\t1000\t1000\t1000\t1000\n");
+        put(p + "/cmdline", QByteArray("/usr/bin/game\0", 14));
+        put(p + "/cgroup", "0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-game.scope\n");
+        QVERIFY(QDir().mkpath(p + "/fd"));
+        QVERIFY(QFile::link("/dev/dri/renderD128", p + "/fd/5"));
+        const QByteArray info = "drm-driver:\ti915\ndrm-pdev:\t0000:00:02.0\ndrm-client-id:\t7\n"
+                                "drm-resident-system0:\t32 MiB\ndrm-engine-render:\t%1 ns\n";
+        put(p + "/fdinfo/5", QByteArray(info).replace("%1", "1000"));
+        const QString pci = sys + "/devices/pci0000:00/0000:00:02.0";
+        put(pci + "/vendor", "0x8086\n");
+        put(sys + "/bus/pci/drivers/i915/bind", "");
+        QVERIFY(QDir().mkpath(sys + "/class/drm/card0"));
+        QVERIFY(QFile::link(pci, sys + "/class/drm/card0/device"));
+        QVERIFY(QFile::link(sys + "/bus/pci/drivers/i915", pci + "/driver"));
+
+        Sampler s(proc, sys);
+        s.me = 1000;
+        s.setAppDirs({dir.path() + "/none"});
+        Snapshot first = s.sample({});
+        QVERIFY(first.gpu);
+        QCOMPARE(first.gpu->name, QStringLiteral("Intel graphics"));
+        QCOMPARE(first.gpu->busy, 0.0);
+        QCOMPARE(first.gpu->vramUsed, quint64(32) * 1024 * 1024);
+        // The engine ran for as long as an hour: far more than the time between two looks.
+        put(p + "/fdinfo/5", QByteArray(info).replace("%1", "3600000000000"));
+        QTest::qWait(20);
+        const Snapshot second = s.sample({});
+        QVERIFY(second.gpu);
+        QCOMPARE(second.gpu->busy, 100.0);
+        QCOMPARE(second.rows.size(), 1);
+        QCOMPARE(second.rows.first().gpu, 100.0);
+        // With per-program readings off there is nothing true to show for such a card.
+        s.readGpu = false;
+        QVERIFY(!s.sample({}).gpu);
     }
     void drmFdinfo()
     {

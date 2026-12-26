@@ -127,8 +127,11 @@ function facts(d) {
         break;
     case "gpu":
         f = [fact("Use", Logic.percent(d.value)),
-             fact("Video memory", d.vramTotal > 0 ? Logic.bytes(d.vramUsed) + " of " + Logic.bytes(d.vramTotal) : ""),
-             fact("Temperature", Logic.temp(d.tempC))];
+             fact("Video memory", d.vramTotal > 0 ? Logic.bytes(d.vramUsed) + " of " + Logic.bytes(d.vramTotal)
+                                    : d.vramUsed > 0 ? Logic.bytes(d.vramUsed) : ""),
+             fact("Temperature", Logic.temp(d.tempC)),
+             // A card that keeps no total of its own: only this person's programs can be read.
+             fact("Counted from", d.fromClients ? "Your programs" : "")];
         break;
     case "pressure":
         f = [fact("Waiting for the processor", Logic.percent(d.cpu)), fact("Waiting for memory", Logic.percent(d.memory)),
