@@ -60,6 +60,7 @@ qt_add_qml_module(uqtasks
         qml/ActionBar.qml
         qml/ConfirmEnd.qml
         qml/IconButton.qml
+        qml/KeysHelp.qml
         qml/Main.qml
         qml/MeterCard.qml
         qml/MeterRow.qml
