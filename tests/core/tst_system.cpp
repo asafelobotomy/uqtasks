@@ -81,6 +81,36 @@ private slots:
         QCOMPARE(*readTemp(sensor), 52.3);
         QVERIFY(!readAmd(dir.path() + "/none"));
     }
+    void otherCards()
+    {
+        // An Intel card: a name and an address, no busy number of its own.
+        QTemporaryDir dir;
+        const QString pci = dir.path() + "/devices/pci0000:00/0000:00:02.0";
+        put(pci + "/vendor", "0x8086\n");
+        put(dir.path() + "/bus/pci/drivers/i915/bind", "");
+        QVERIFY(QDir().mkpath(dir.path() + "/class/drm/card0"));
+        QVERIFY(QFile::link(pci, dir.path() + "/class/drm/card0/device"));
+        QVERIFY(QFile::link(dir.path() + "/bus/pci/drivers/i915", pci + "/driver"));
+        QVERIFY(!readAmd(dir.path()));
+        const auto g = readDrmCard(dir.path());
+        QVERIFY(g);
+        QVERIFY(g->fromClients);
+        QCOMPARE(g->name, QStringLiteral("Intel graphics"));
+        QCOMPARE(g->pdev, QStringLiteral("0000:00:02.0"));
+        QVERIFY(!g->tempC);
+        System sys(dir.path() + "/proc", dir.path());
+        QVERIFY(sys.gpu() && sys.gpu()->fromClients);
+
+        // NVIDIA's own driver and plain screens are left out.
+        QTemporaryDir nv;
+        const QString dev = nv.path() + "/devices/0000:01:00.0";
+        put(dev + "/vendor", "0x10de\n");
+        put(nv.path() + "/drivers/nvidia/bind", "");
+        QVERIFY(QDir().mkpath(nv.path() + "/class/drm/card1"));
+        QVERIFY(QFile::link(dev, nv.path() + "/class/drm/card1/device"));
+        QVERIFY(QFile::link(nv.path() + "/drivers/nvidia", dev + "/driver"));
+        QVERIFY(!readDrmCard(nv.path()));
+    }
     void wholeMachine()
     {
         QTemporaryDir dir;

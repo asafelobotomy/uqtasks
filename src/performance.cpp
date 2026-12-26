@@ -82,6 +82,7 @@ void Performance::update(const Snapshot &snap)
         add({{"id", "gpu"}, {"kind", "gpu"}, {"name", tr("Graphics card")}, {"model", g.name}, {"unit", "percent"},
              {"series", series("gpu", {tr("Use")}, {g.busy}, rec)}, {"value", g.busy},
              {"vramUsed", double(g.vramUsed)}, {"vramTotal", double(g.vramTotal)},
+             {"fromClients", g.fromClients},
              {"tempC", g.tempC ? QVariant(*g.tempC) : QVariant()}});
     }
     if (m.psiCpu || m.psiMemory || m.psiIo) {

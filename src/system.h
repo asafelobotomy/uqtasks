@@ -34,6 +34,10 @@ struct Gpu {
     quint64 vramUsed = 0;
     quint64 vramTotal = 0;
     std::optional<double> tempC;
+    // A card that keeps no busy number itself (readDrmCard): the sampler fills `busy` and
+    // `vramUsed` from the programs using it. `pdev` is its bus address, "" when unknown.
+    bool fromClients = false;
+    QString pdev;
 };
 
 /// The `cpu` lines of /proc/stat; nothing without the overall line.
@@ -47,6 +51,10 @@ std::optional<Memory> parseMeminfo(const QByteArray &text);
 std::optional<Gpu> parseNvidia(const QByteArray &csv);
 /// The first AMD card under `<sysRoot>/class/drm/cardN/device` with gpu_busy_percent.
 std::optional<Gpu> readAmd(const QString &sysRoot);
+/// The first other card under `<sysRoot>/class/drm` (Intel, nouveau, the ARM boards), by name
+/// only: its driver tells no total, so `fromClients` is set. Not NVIDIA's own driver, which
+/// tells nothing per program either.
+std::optional<Gpu> readDrmCard(const QString &sysRoot);
 /// The `temp*_input` of the best known CPU sensor under `<sysRoot>/class/hwmon`, "" for none.
 QString findSensor(const QString &sysRoot);
 /// A hwmon reading (millidegrees) in degrees, to one decimal.

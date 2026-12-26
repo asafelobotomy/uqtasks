@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.15 — 2026-12-26
+
+- **Intel and other graphics cards show their use.** Before, the Graphics card meter and the Performance page only appeared for AMD cards and NVIDIA's own driver. Cards that keep no total of their own (Intel, the open NVIDIA driver, small boards) are now added up from the programs using them, with the memory they hold. Only your own programs can be counted, and the page says so. Intel's newer driver (xe) is read too, per program and for the card.
+
 ## 0.2.14 — 2026-12-26
 
 - **A list of keyboard shortcuts.** F1, or Keyboard shortcuts at the top of the settings, shows every key uQ Tasks has.

@@ -64,6 +64,7 @@ private:
     QHash<int, quint64> m_lastTicks;   // by pid, with the start time to catch reused pids
     QHash<int, quint64> m_lastStart;
     QHash<int, GpuUse> m_lastGpu;
+    QHash<quint64, DrmClient> m_lastClients;   // every card client seen, once each
     QElapsedTimer m_clock;
     QHash<qint64, QString> m_users;
 
