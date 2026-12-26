@@ -121,6 +121,7 @@ ApplicationWindow {
         }
     }
     Shortcut { sequences: ["Ctrl+,"]; onActivated: settings.open() }
+    Shortcut { sequences: ["F1"]; onActivated: keysHelp.open() }
     Shortcut { sequences: [StandardKey.Refresh]; onActivated: App.refresh() }
     Shortcut { sequences: [StandardKey.Quit]; onActivated: Qt.quit() }
     Shortcut { sequences: ["Ctrl+1"]; onActivated: win.choose("apps") }
@@ -203,6 +204,7 @@ ApplicationWindow {
 
     ConfirmEnd { id: confirmEnd }
     PriorityDialog { id: priority }
-    SettingsDialog { id: settings }
+    SettingsDialog { id: settings; onShowKeys: keysHelp.open() }
+    KeysHelp { id: keysHelp }
     Toast { id: toast }
 }

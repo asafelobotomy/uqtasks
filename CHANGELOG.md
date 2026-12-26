@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.14 — 2026-12-26
+
+- **A list of keyboard shortcuts.** F1, or Keyboard shortcuts at the top of the settings, shows every key uQ Tasks has.
+
 ## 0.2.13 — 2026-12-23
 
 - **The list, its headings and every button can be reached with the keyboard.** Tab stops at them and a ring shows where you are. Enter or Space on a heading sorts by it; in the list, Up and Down pick and Left and Right fold an app's processes.

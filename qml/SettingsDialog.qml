@@ -26,8 +26,13 @@ Dialog {
             font.weight: Font.DemiBold
             color: Theme.text
         }
+        PillButton {
+            text: qsTr("Keyboard shortcuts")
+            onClicked: { dlg.close(); dlg.showKeys(); }
+        }
         IconButton { Layout.rightMargin: 10; iconName: "close"; tip: qsTr("Close"); size: 32; onClicked: dlg.close() }
     }
+    signal showKeys()
 
     function set(key, value) {
         note.text = App.setSetting(key, value);
