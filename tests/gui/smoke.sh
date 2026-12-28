@@ -53,7 +53,7 @@ wait_for 5 "the fake Hyprland socket" test -S "$XDG_RUNTIME_DIR/hypr/smoke_0/.so
 grep -q '"name":"Smoke Test App"' "$work/list.json" || fail "the app isn't listed: $(cat "$work/list.json")"
 grep -q '"windows":\["A window of the smoke test"\]' "$work/list.json" || fail "its window isn't listed"
 
-Xvfb :96 -screen 0 1180x800x24 >/dev/null 2>&1 &
+Xvfb :96 -noreset -screen 0 1180x800x24 >/dev/null 2>&1 &
 sleep 1
 
 # 2. The window opens and lists it.
