@@ -1,7 +1,7 @@
 // A process's graphics card use, from the kernel's DRM usage stats: each open /dev/dri file has
 // an fdinfo with `drm-client-id`, `drm-engine-<name>: <ns> ns` (time the card spent on it) and
 // video memory (`drm-resident-vram`, older `drm-memory-vram`). amdgpu, i915, nouveau, panfrost,
-// msm and v3d report it; NVIDIA's own driver does not, so those show no per-process number.
+// msm and v3d report it; NVIDIA's own driver does not: its numbers come from nvidia-smi (cards.h).
 // Intel's xe counts `drm-cycles-<name>` against `drm-total-cycles-<name>` instead of time.
 // Only the person's own processes can be read. A card with no busy number of its own (Intel,
 // nouveau, the ARM boards) gets one from the sum of its clients: cardBusy().

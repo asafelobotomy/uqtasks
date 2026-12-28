@@ -6,7 +6,7 @@
 namespace uqtasks {
 
 Sampler::Sampler(QString procRoot, QString sysRoot)
-    : me(qint64(getuid())), m_proc(procRoot), m_system(procRoot, sysRoot), m_perf(procRoot, sysRoot)
+    : me(qint64(getuid())), m_proc(procRoot), m_system(procRoot, sysRoot), m_cards(procRoot, sysRoot), m_perf(procRoot, sysRoot)
 {
 }
 
@@ -53,7 +53,8 @@ Snapshot Sampler::sample(const QList<Window> &windows)
         m_lastCpu = cpu;
     snap.memory = m_system.memory();
     snap.tempC = m_system.temperature();
-    snap.gpu = m_system.gpu();
+    snap.gpus = m_cards.read();
+    const QHash<int, NvidiaUse> nvidia = readGpu ? m_cards.nvidiaApps() : QHash<int, NvidiaUse>();
     snap.machine = m_perf.read(seconds);
 
     QHash<int, quint64> ticks, starts;
@@ -85,22 +86,27 @@ Snapshot Sampler::sample(const QList<Window> &windows)
                 gpus.insert(pid, use);
             }
         }
+        // NVIDIA's own driver tells through nvidia-smi instead, a card of its own beside the rest.
+        if (const auto nv = nvidia.constFind(pid); nv != nvidia.cend()) {
+            row.gpu = qMax(row.gpu, round1(nv->busy));
+            row.vram += nv->vram;
+        }
         snap.rows.append(row);
         procs.append(*p);
     }
     m_lastTicks = ticks;
     m_lastStart = starts;
     m_lastGpu = gpus;
-    if (snap.gpu && snap.gpu->fromClients) {
-        // No number from the card itself: add up the programs using it. Without their
-        // readings (the setting is off) there is nothing true to show.
-        const CardUse use = cardBusy(m_lastClients, clients, elapsedNs, snap.gpu->pdev);
-        if (readGpu) {
-            snap.gpu->busy = round1(use.busy);
-            snap.gpu->vramUsed = use.vram;
-        } else {
-            snap.gpu.reset();
-        }
+    // No number from the card itself: add up the programs using it. Without their readings (the
+    // setting is off) there is nothing true to show.
+    if (!readGpu)
+        snap.gpus.removeIf([](const Gpu &g) { return g.fromClients; });
+    for (Gpu &g : snap.gpus) {
+        if (!g.fromClients)
+            continue;
+        const CardUse use = cardBusy(m_lastClients, clients, elapsedNs, g.pdev);
+        g.busy = round1(use.busy);
+        g.vramUsed = use.vram;
     }
     m_lastClients = clients;
     snap.groups = groupProcesses(procs, windows, me, m_index);

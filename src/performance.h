@@ -1,5 +1,5 @@
 // The Performance view's devices, in the order its side list shows them: the processor, memory,
-// each disk, each network adapter, the graphics card, and pressure. Each is a plain map for QML:
+// each disk, each network adapter, each graphics card, and pressure. Each is a plain map for QML:
 // {id, kind, name, model, unit ("percent" or "rate"), series: [{name, values}], value, ...raw
 // readings for its details}, with the last minute or so of every series. Filled from every
 // Snapshot; formatting is QML's (logic.js).

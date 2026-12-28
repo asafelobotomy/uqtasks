@@ -80,7 +80,7 @@ function line(d) {
     case "memory": return Logic.bytes(d.used) + " of " + Logic.bytes(d.total) + " (" + Logic.percent(d.value) + ")";
     case "disk": return (d.rotational ? "Hard disk" : "SSD") + "  ·  " + Logic.percent(d.busy);
     case "net": return "↓ " + rate(d.rx) + "  ↑ " + rate(d.tx);
-    case "gpu": return [Logic.percent(d.value), Logic.temp(d.tempC)].filter(Boolean).join("  ·  ");
+    case "gpu": return d.asleep ? "Asleep" : [Logic.percent(d.value), Logic.temp(d.tempC)].filter(Boolean).join("  ·  ");
     case "pressure": return "Waiting: " + Logic.percent(d.cpu) + " processor";
     default: return "";
     }
@@ -126,7 +126,7 @@ function facts(d) {
              fact("Adapter", d.name), fact("Received since start", Logic.bytes(d.rxTotal)), fact("Sent since start", Logic.bytes(d.txTotal))];
         break;
     case "gpu":
-        f = [fact("Use", Logic.percent(d.value)),
+        f = [fact("Use", d.asleep ? "Asleep: nothing needs it" : Logic.percent(d.value)),
              fact("Video memory", d.vramTotal > 0 ? Logic.bytes(d.vramUsed) + " of " + Logic.bytes(d.vramTotal)
                                     : d.vramUsed > 0 ? Logic.bytes(d.vramUsed) : ""),
              fact("Temperature", Logic.temp(d.tempC)),

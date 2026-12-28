@@ -4,6 +4,7 @@
 #pragma once
 
 #include "apps.h"
+#include "cards.h"
 #include "gpuuse.h"
 #include "perf.h"
 #include "procfs.h"
@@ -29,7 +30,7 @@ struct Snapshot {
     QList<double> cores;
     std::optional<Memory> memory;
     std::optional<double> tempC;
-    std::optional<Gpu> gpu;
+    QList<Gpu> gpus;       // the built-in card first
     QList<Row> rows;       // by pid
     QList<Group> groups;
     Machine machine;       // disks, network, clock, pressure
@@ -56,6 +57,7 @@ public:
 private:
     QString m_proc;
     System m_system;
+    Cards m_cards;
     PerfReader m_perf;
     DesktopIndex m_index;
     bool m_appsLoaded = false;
