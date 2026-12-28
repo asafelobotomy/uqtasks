@@ -21,6 +21,7 @@ add_library(uqtasks_core STATIC
     src/procfs.cpp src/procfs.h
     src/system.cpp src/system.h
     src/gpuuse.cpp src/gpuuse.h
+    src/cards.cpp src/cards.h
     src/perf.cpp src/perf.h
     src/apps.cpp src/apps.h
     src/windows.cpp src/windows.h
@@ -114,7 +115,7 @@ install(FILES uq/diag/uqtasks.toml DESTINATION ${CMAKE_INSTALL_DATADIR}/uq/diag)
 if(UQTASKS_TESTS)
     enable_testing()
     find_package(Qt6 REQUIRED COMPONENTS Test)
-    foreach(t procfs system perf apps listing scdrrules config)
+    foreach(t procfs system cards perf apps listing scdrrules config)
         add_executable(tst_${t} tests/core/tst_${t}.cpp)
         target_link_libraries(tst_${t} PRIVATE uqtasks_core Qt6::Test)
         add_test(NAME ${t} COMMAND tst_${t})

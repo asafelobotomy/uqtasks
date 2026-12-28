@@ -4,6 +4,7 @@
 
 #include "sampler.h"
 
+#include <QHash>
 #include <QObject>
 #include <QVariantList>
 #include <QVariantMap>
@@ -21,13 +22,13 @@ class Meters : public QObject {
     Q_PROPERTY(double memTotal READ memTotal NOTIFY changed)
     Q_PROPERTY(double swapUsed READ swapUsed NOTIFY changed)
     Q_PROPERTY(double swapTotal READ swapTotal NOTIFY changed)
-    Q_PROPERTY(QVariantMap gpu READ gpu NOTIFY changed)
+    /// Each graphics card: {name, busy, asleep, vramUsed, vramTotal, tempC, history}.
+    Q_PROPERTY(QVariantList gpus READ gpus NOTIFY changed)
     Q_PROPERTY(QVariant tempC READ tempC NOTIFY changed)
     Q_PROPERTY(int processes READ processes NOTIFY changed)
     Q_PROPERTY(int threads READ threads NOTIFY changed)
     Q_PROPERTY(QVariantList cpuHistory READ cpuHistory NOTIFY changed)
     Q_PROPERTY(QVariantList memHistory READ memHistory NOTIFY changed)
-    Q_PROPERTY(QVariantList gpuHistory READ gpuHistory NOTIFY changed)
     Q_PROPERTY(bool ready READ ready NOTIFY changed)
 
 public:
@@ -42,13 +43,12 @@ public:
     double memTotal() const { return m_memTotal; }
     double swapUsed() const { return m_swapUsed; }
     double swapTotal() const { return m_swapTotal; }
-    QVariantMap gpu() const { return m_gpu; }
+    QVariantList gpus() const { return m_gpus; }
     QVariant tempC() const { return m_temp; }
     int processes() const { return m_processes; }
     int threads() const { return m_threads; }
     QVariantList cpuHistory() const { return m_cpuHist; }
     QVariantList memHistory() const { return m_memHist; }
-    QVariantList gpuHistory() const { return m_gpuHist; }
     bool ready() const { return m_ready; }
 
 signals:
@@ -57,8 +57,8 @@ signals:
 private:
     static void push(QVariantList &list, double v);
     double m_cpu = 0, m_memUsed = 0, m_memTotal = 0, m_swapUsed = 0, m_swapTotal = 0;
-    QVariantList m_cores, m_cpuHist, m_memHist, m_gpuHist;
-    QVariantMap m_gpu;
+    QVariantList m_cores, m_cpuHist, m_memHist, m_gpus;
+    QHash<QString, QVariantList> m_gpuHist;
     QVariant m_temp;
     int m_processes = 0, m_threads = 0;
     bool m_ready = false;

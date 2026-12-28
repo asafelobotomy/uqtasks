@@ -77,12 +77,12 @@ void Performance::update(const Snapshot &snap)
              {"value", n.rxBps + n.txBps}, {"rx", n.rxBps}, {"tx", n.txBps},
              {"rxTotal", double(n.rxTotal)}, {"txTotal", double(n.txTotal)}});
     }
-    if (snap.gpu) {
-        const Gpu &g = *snap.gpu;
-        add({{"id", "gpu"}, {"kind", "gpu"}, {"name", tr("Graphics card")}, {"model", g.name}, {"unit", "percent"},
-             {"series", series("gpu", {tr("Use")}, {g.busy}, rec)}, {"value", g.busy},
-             {"vramUsed", double(g.vramUsed)}, {"vramTotal", double(g.vramTotal)},
-             {"fromClients", g.fromClients},
+    for (const Gpu &g : snap.gpus) {
+        const QString id = "gpu:" + g.id;
+        add({{"id", id}, {"kind", "gpu"}, {"name", snap.gpus.size() > 1 ? g.name : tr("Graphics card")},
+             {"model", snap.gpus.size() > 1 ? tr("Graphics card") : g.name}, {"unit", "percent"}, {"series", series(id, {tr("Use")}, {g.busy}, rec)},
+             {"value", g.busy}, {"vramUsed", double(g.vramUsed)}, {"vramTotal", double(g.vramTotal)},
+             {"fromClients", g.fromClients}, {"asleep", g.asleep},
              {"tempC", g.tempC ? QVariant(*g.tempC) : QVariant()}});
     }
     if (m.psiCpu || m.psiMemory || m.psiIo) {

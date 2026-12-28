@@ -197,7 +197,7 @@ SettingsPage {
                 key: "gpu_per_process"
                 label: "Graphics card use per app"
                 iconName: "video-display"
-                HelpTip { tip: "AMD, Intel and the open drivers report it. NVIDIA's own driver doesn't, so its apps show none." }
+                HelpTip { tip: "On a computer with two graphics cards, an app shows its use of the one it keeps busiest." }
             }
             Notes { keys: ["interval", "cpu_scale", "gpu_per_process"] }
         }

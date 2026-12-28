@@ -16,7 +16,7 @@ const QList<Key> &keys()
         {"cpu_scale", "choice", QStringLiteral("machine"), {"machine", "core"}, {},
          "Processor use as a share of the whole machine, or of one core (100% is one core busy)."},
         {"gpu_per_process", "bool", true, {}, {},
-         "Show each app's graphics card use (AMD, Intel and open drivers; not NVIDIA's own)."},
+         "Show each app's graphics card use ."},
         {"confirm_end", "bool", true, {}, {},
          "Ask before ending an app or process."},
         {"sort", "choice", QStringLiteral("cpu"), {"name", "cpu", "memory", "gpu"}, {},

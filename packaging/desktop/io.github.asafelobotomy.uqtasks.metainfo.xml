@@ -22,6 +22,9 @@
   </developer>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.16" date="2026-12-28">
+      <description><p>A laptop with two graphics cards shows both, and apps on an NVIDIA card show their use.</p></description>
+    </release>
     <release version="0.2.15" date="2026-12-26">
       <description><p>Intel and other graphics cards show their use.</p></description>
     </release>

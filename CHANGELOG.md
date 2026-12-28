@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.16 — 2026-12-28
+
+- **A laptop with two graphics cards shows both.** Before, the NVIDIA or AMD card hid the built-in Intel one, even while the built-in one drew the whole desktop. Each card now has its own meter and its own page on Performance, named after the card.
+- **Apps on an NVIDIA card show their use.** The GPU column was empty for them with NVIDIA's own driver; it now has each program's share of the card and its video memory.
+- **A graphics card that has switched itself off stays off.** It is shown as asleep, and uQ Tasks no longer wakes it to ask how busy it is.
+
 ## 0.2.15 — 2026-12-26
 
 - **Intel and other graphics cards show their use.** Before, the Graphics card meter and the Performance page only appeared for AMD cards and NVIDIA's own driver. Cards that keep no total of their own (Intel, the open NVIDIA driver, small boards) are now added up from the programs using them, with the memory they hold. Only your own programs can be counted, and the page says so. Intel's newer driver (xe) is read too, per program and for the card.

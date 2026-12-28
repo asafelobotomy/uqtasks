@@ -3,13 +3,12 @@ import QtQuick.Layouts
 import Uqtasks
 import "logic.js" as Logic
 
-// The machine at a glance: processor, memory and graphics card (when there is a reading for
-// one), each with the last two minutes as a graph.
+// The machine at a glance: processor, memory and every graphics card there is a
+// reading for, each with the last two minutes as a graph.
 RowLayout {
     id: meters
     spacing: 10
     readonly property var m: App.meters
-    readonly property bool hasGpu: m.gpu.busy !== undefined
 
     MeterCard {
         Layout.fillWidth: true
@@ -32,16 +31,22 @@ RowLayout {
         level: pct
         history: meters.m.memHistory
     }
-    MeterCard {
-        visible: meters.hasGpu
-        Layout.fillWidth: true
-        iconName: "gpu"
-        label: meters.hasGpu && meters.m.gpu.name ? meters.m.gpu.name : qsTr("Graphics card")
-        value: meters.hasGpu ? Logic.percent(meters.m.gpu.busy) : "–"
-        detail: meters.hasGpu ? [meters.m.gpu.vramTotal > 0 ? qsTr("video memory %1 of %2").arg(Logic.bytes(meters.m.gpu.vramUsed)).arg(Logic.bytes(meters.m.gpu.vramTotal))
-                                 : meters.m.gpu.vramUsed > 0 ? qsTr("video memory %1").arg(Logic.bytes(meters.m.gpu.vramUsed)) : "",
-                                 Logic.temp(meters.m.gpu.tempC)].filter(s => s !== "").join("  ·  ") : ""
-        level: meters.hasGpu ? meters.m.gpu.busy : 0
-        history: meters.m.gpuHistory
+    // A list Qt rebuilds every reading resets its delegates: count the cards, read them by index.
+    Repeater {
+        model: meters.m.gpus.length
+        MeterCard {
+            required property int index
+            readonly property var gpu: meters.m.gpus[index] || ({})
+            Layout.fillWidth: true
+            iconName: "gpu"
+            label: gpu.name || qsTr("Graphics card")
+            value: gpu.asleep ? qsTr("Asleep") : Logic.percent(gpu.busy)
+            // The temperature first: with two cards there may not be room for all of it.
+            detail: [Logic.temp(gpu.tempC),
+                     gpu.vramTotal > 0 ? qsTr("video memory %1 of %2").arg(Logic.bytes(gpu.vramUsed)).arg(Logic.bytes(gpu.vramTotal))
+                         : gpu.vramUsed > 0 ? qsTr("video memory %1").arg(Logic.bytes(gpu.vramUsed)) : ""].filter(s => s !== "").join("  ·  ")
+            level: gpu.busy || 0
+            history: gpu.history || []
+        }
     }
 }

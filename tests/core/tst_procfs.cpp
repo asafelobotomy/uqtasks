@@ -187,21 +187,21 @@ private slots:
         s.me = 1000;
         s.setAppDirs({dir.path() + "/none"});
         Snapshot first = s.sample({});
-        QVERIFY(first.gpu);
-        QCOMPARE(first.gpu->name, QStringLiteral("Intel graphics"));
-        QCOMPARE(first.gpu->busy, 0.0);
-        QCOMPARE(first.gpu->vramUsed, quint64(32) * 1024 * 1024);
+        QCOMPARE(first.gpus.size(), 1);
+        QCOMPARE(first.gpus.first().name, QStringLiteral("Intel graphics"));
+        QCOMPARE(first.gpus.first().busy, 0.0);
+        QCOMPARE(first.gpus.first().vramUsed, quint64(32) * 1024 * 1024);
         // The engine ran for as long as an hour: far more than the time between two looks.
         put(p + "/fdinfo/5", QByteArray(info).replace("%1", "3600000000000"));
         QTest::qWait(20);
         const Snapshot second = s.sample({});
-        QVERIFY(second.gpu);
-        QCOMPARE(second.gpu->busy, 100.0);
+        QCOMPARE(second.gpus.size(), 1);
+        QCOMPARE(second.gpus.first().busy, 100.0);
         QCOMPARE(second.rows.size(), 1);
         QCOMPARE(second.rows.first().gpu, 100.0);
         // With per-program readings off there is nothing true to show for such a card.
         s.readGpu = false;
-        QVERIFY(!s.sample({}).gpu);
+        QVERIFY(s.sample({}).gpus.isEmpty());
     }
     void drmFdinfo()
     {

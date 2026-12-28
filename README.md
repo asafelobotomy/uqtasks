@@ -16,7 +16,7 @@ Plasma System Monitor and btop on uQ, and opens from the system monitor island i
   processes) is hidden until you ask for it.
 - **Processor, memory and graphics** use per app and per process, refreshed every 1, 2 or 5
   seconds, tinted where they are high. Graphics use per process comes from the kernel's DRM
-  statistics (AMD and Intel; NVIDIA's own driver doesn't report it).
+  statistics (AMD, Intel and the open drivers) and from `nvidia-smi` for NVIDIA's own driver.
 - **Meters** for the whole machine: processor with its temperature, memory and swap, and graphics
   with video memory, each with a minute of history. They read the same sources as the island.
 - **Priorities from scdr**: what scdr has given each app (Foreground, Game, Audio, Build...) and
@@ -26,7 +26,7 @@ Plasma System Monitor and btop on uQ, and opens from the system monitor island i
   first, and warns before ending a part of the session, the sound server or the network. Other
   users' processes are ended through polkit (`pkexec kill`).
 - **Performance view** (Ctrl+3): every device down the side with a small graph (processor,
-  memory, each disk and network adapter, the graphics card, and pressure), and the one you pick
+  memory, each disk and network adapter, each graphics card, and pressure), and the one you pick
   in full: a large graph of the last minute or two, each core on its own if you like, and its
   details (speed, capacity, read and write, download and upload, totals since start).
 - **scdr together**: the Scheduler entry shows the pressure scdr reacts to, the scheduler it
